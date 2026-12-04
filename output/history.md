@@ -4,7 +4,6 @@
 
 | 日期 | 抓取 | 安全过滤 | WS 死 | 真实可用 | 最终 | 耗时 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-11-26 | 9807 | 4190 | 553 | 355 | 263 | 226.4s |
 | 2026-11-26 | 9842 | 4190 | 547 | 391 | 300 | 215.3s |
 | 2026-11-26 | 9904 | 4206 | 551 | 337 | 224 | 208.3s |
 | 2026-11-27 | 9426 | 4453 | 482 | 0 | 300 | 150.9s |
@@ -18,50 +17,51 @@
 | 2026-12-02 | 7996 | 3889 | 536 | 435 | 291 | 214.0s |
 | 2026-12-02 | 8092 | 3883 | 542 | 397 | 242 | 213.5s |
 | 2026-12-03 | 7963 | 3741 | 478 | 355 | 237 | 210.5s |
+| 2026-12-04 | 8070 | 3684 | 492 | 313 | 242 | 203.4s |
 
 ## 最近一次各源贡献
 
 | 源 | 抓取 | 最终 | 存活率 |
 | --- | --- | --- | --- |
-| https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml | 367 | 61 | 17% |
-| https://leidahub.top/clash.yaml | 495 | 47 | 9% |
-| https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity | 200 | 42 | 21% |
-| ar14n24b | 253 | 29 | 11% |
-| icv2ray | 140 | 11 | 8% |
+| https://leidahub.top/clash.yaml | 495 | 68 | 14% |
+| https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml | 382 | 65 | 17% |
+| https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity | 200 | 52 | 26% |
+| https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray | 79 | 10 | 13% |
 | https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml | 2124 | 9 | 0% |
-| outlineopenkey | 83 | 8 | 10% |
-| https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray | 79 | 7 | 9% |
-| daily_configs | 171 | 5 | 3% |
-| https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt | 199 | 4 | 2% |
-| https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt | 317 | 3 | 1% |
+| soskeynet | 161 | 8 | 5% |
+| shadowsocks_phs | 121 | 4 | 3% |
+| icv2ray | 159 | 4 | 3% |
+| https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt | 312 | 4 | 1% |
+| https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt | 199 | 3 | 2% |
+| daily_configs | 180 | 3 | 2% |
 | farah_vpn | 200 | 3 | 2% |
-| v2raybaaz | 104 | 2 | 2% |
-| https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub | 16 | 2 | 12% |
 | v2ry_proxy | 100 | 2 | 2% |
-| v2ray_extractor | 205 | 1 | 0% |
-| prrofile_purple | 157 | 1 | 1% |
-| https://raw.githubusercontent.com/freefq/free/master/v2 | 14 | 0 | 0% |
-| vpnsal | 78 | 0 | 0% |
-| shadowsocks_phs | 121 | 0 | 0% |
-| https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml | 27 | 0 | 0% |
-| clashv8 | 53 | 0 | 0% |
-| gh_v2rayng | 118 | 0 | 0% |
-| xlyv2ray | 61 | 0 | 0% |
-| v2rayargon | 97 | 0 | 0% |
-| vpnv2r4y | 95 | 0 | 0% |
-| vmesskhodam | 84 | 0 | 0% |
-| irv2rey | 151 | 0 | 0% |
+| vpnv2r4y | 94 | 2 | 2% |
+| https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub | 16 | 2 | 12% |
+| v2ray1_ng | 160 | 2 | 1% |
+| vmesskhodam | 84 | 1 | 1% |
+| VlessConfig | 52 | 0 | 0% |
+| prrofile_purple | 150 | 0 | 0% |
 | hopev2ray | 113 | 0 | 0% |
-| soskeynet | 171 | 0 | 0% |
-| VlessConfig | 54 | 0 | 0% |
-| shh_proxy | 135 | 0 | 0% |
-| oneclickvpnkeys | 40 | 0 | 0% |
-| v2ray_confing33 | 33 | 0 | 0% |
-| v2ray_official | 395 | 0 | 0% |
-| v2ray1_ng | 103 | 0 | 0% |
-| https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/jingfu | 267 | 0 | 0% |
-| bigsmoke_config | 111 | 0 | 0% |
-| https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/hellopool | 118 | 0 | 0% |
-| PrivateVPNs | 54 | 0 | 0% |
-| i10vpn | 100 | 0 | 0% |
+| v2raybaaz | 105 | 0 | 0% |
+| oneclickvpnkeys | 53 | 0 | 0% |
+| https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml | 27 | 0 | 0% |
+| vpnsal | 86 | 0 | 0% |
 | https://raw.githubusercontent.com/xiyaowong/freeFQ/main/v2ray | 160 | 0 | 0% |
+| https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/jingfu | 267 | 0 | 0% |
+| PrivateVPNs | 52 | 0 | 0% |
+| v2ray_extractor | 205 | 0 | 0% |
+| v2rayargon | 98 | 0 | 0% |
+| gh_v2rayng | 118 | 0 | 0% |
+| i10vpn | 100 | 0 | 0% |
+| v2ray_official | 395 | 0 | 0% |
+| https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/hellopool | 118 | 0 | 0% |
+| v2ray_confing33 | 12 | 0 | 0% |
+| bigsmoke_config | 111 | 0 | 0% |
+| irv2rey | 151 | 0 | 0% |
+| clashv8 | 53 | 0 | 0% |
+| shh_proxy | 145 | 0 | 0% |
+| xlyv2ray | 61 | 0 | 0% |
+| outlineopenkey | 93 | 0 | 0% |
+| ar14n24b | 265 | 0 | 0% |
+| https://raw.githubusercontent.com/freefq/free/master/v2 | 14 | 0 | 0% |
