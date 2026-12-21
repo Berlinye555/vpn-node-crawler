@@ -1,6 +1,6 @@
 # VPN 节点爬虫
 
-每天从公开渠道抓取节点，经**五层过滤**（静态安全检查 → TCP/TLS/WS 探测 → IP 信誉 → mihomo 真实请求 → 质量限额）后，输出 Clash/Mihomo YAML 与 Base64 订阅。
+每天从公开渠道抓取节点，经**五层过滤**（静态安全检查 → IP 信誉与风险分级 → mihomo 真实请求 → 质量限额）后，输出 Clash/Mihomo YAML 与 Base64 订阅。
 
 设计文档见 [docs/2026-11-18-vpn-node-crawler-design.md](docs/2026-11-18-vpn-node-crawler-design.md)。
 
