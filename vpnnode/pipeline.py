@@ -27,7 +27,7 @@ from vpnnode.models import Node
 from vpnnode.renderers.base64_sub import render_base64
 from vpnnode.renderers.clash import country_label, is_resistant, is_trusted_source, render_clash
 from vpnnode.sources import github, subscription, telegram, webpage
-from vpnnode.sources.common import parse_any_text
+from vpnnode.sources.common import parse_any_text, safe_url_for_log
 
 log = logging.getLogger(__name__)
 
@@ -93,15 +93,21 @@ async def fetch_all(specs: list[dict]) -> tuple[list[Node], list[dict]]:
                     node.params["active_probe_authorized"] = True
             return spec, batch, ""
         except Exception as exc:
-            log.error("source error %s: %s", spec, exc)
-            return spec, [], str(exc)
+            log.error(
+                "source error type=%s source=%s",
+                type(exc).__name__, _safe_source_spec(spec),
+            )
+            return spec, [], type(exc).__name__
 
     results = await asyncio.gather(*(one(spec) for spec in specs))
     nodes: list[Node] = []
     failed: list[dict] = []
     for spec, batch, error in results:
         if error or not batch:
-            failed.append({"spec": spec, "error": error or "empty result"})
+            failed.append({
+                "spec": _safe_source_spec(spec),
+                "error": error or "empty result",
+            })
             continue
         nodes.extend(batch)
     return nodes, failed
@@ -116,7 +122,7 @@ def _sample_rejections(rejected: list[tuple[Node, str]], limit: int = 200) -> li
             "server": node.server,
             "port": node.port,
             "reason": reason,
-            "source": node.source,
+            "source": _short_source(node.source),
         })
     return samples
 
@@ -126,7 +132,29 @@ def _reason_counts(rejected: list[tuple[Node, str]]) -> dict:
 
 
 def _short_source(source: str) -> str:
-    return source.split(":", 1)[-1][:90] if ":" in source else source
+    kind, separator, value = source.partition(":")
+    if separator and value.startswith(("http://", "https://")):
+        return f"{kind}:{safe_url_for_log(value)}"
+    return source[:90]
+
+
+def _safe_source_spec(spec: dict) -> dict:
+    """Public report metadata: never serialize source headers, credentials, paths or tokens."""
+    safe = {"type": str(spec.get("type") or "unknown")}
+    if spec.get("url"):
+        safe["url"] = safe_url_for_log(spec["url"])
+    if spec.get("urls"):
+        safe["urls"] = [safe_url_for_log(url) for url in spec["urls"]]
+    if spec.get("channel"):
+        safe["channel"] = str(spec["channel"])[:80]
+    if spec.get("channels"):
+        channels = spec["channels"]
+        if isinstance(channels, str):
+            channels = [channels]
+        safe["channels"] = [str(channel).lstrip("@")[:80] for channel in channels]
+    if spec.get("active_probe_authorized") is True:
+        safe["active_probe_authorized"] = True
+    return safe
 
 
 def _source_stats(report: dict) -> dict:
