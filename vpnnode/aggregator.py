@@ -27,7 +27,7 @@ def aggregate(nodes: list[Node]) -> tuple[list[Node], dict]:
             # winning display/source record. Preserve explicit opt-in on duplicates.
             if node.params.get("active_probe_authorized") is True:
                 seen[fingerprint].params["active_probe_authorized"] = True
-                seen[fingerprint]["active_probe_authorized_by"] = node.source
+                seen[fingerprint].params["active_probe_authorized_by"] = node.source
             continue
         seen[fingerprint] = node
     stats = {
