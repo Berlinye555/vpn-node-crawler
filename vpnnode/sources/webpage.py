@@ -25,5 +25,5 @@ async def fetch_source(spec: dict) -> list[Node]:
     nodes = parse_any_text(unescape_html(text))
     for node in nodes:
         node.source = f"webpage:{url}"
-    log.info("webpage %s -> %d nodes", url, len(nodes))
+    log.info("webpage %s -> %d nodes", safe_url_for_log(url), len(nodes))
     return nodes
