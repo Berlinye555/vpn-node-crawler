@@ -107,7 +107,7 @@ def _sample_rejections(rejected: list[tuple[Node, str]], limit: int = 200) -> li
     samples = []
     for node, reason in rejected[:limit]:
         samples.append({
-            "fingerprint": node.fingerprint,\n            "name": node.name,
+            "name": node.name,
             "protocol": node.protocol,
             "server": node.server,
             "port": node.port,
@@ -150,6 +150,7 @@ def export_nodes(nodes: list[Node]) -> list[dict]:
     for node in nodes:
         p = node.params
         rows.append({
+            "fingerprint": node.fingerprint,
             "name": node.name,
             "protocol": node.protocol,
             "server": node.server,
