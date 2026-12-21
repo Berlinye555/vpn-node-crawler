@@ -20,6 +20,24 @@ def test_fetch_all_requires_explicit_active_probe_opt_in(monkeypatch):
     assert nodes[1].params["active_probe_authorized"] is True
 
 
+def test_remote_clash_field_cannot_self_authorize_active_probe():
+    from vpnnode.parsers.clash import parse_clash_yaml
+
+    nodes = parse_clash_yaml("""
+proxies:
+  - name: untrusted
+    type: ss
+    server: example.com
+    port: 8388
+    cipher: aes-128-gcm
+    password: secret
+    active_probe_authorized: true
+""")
+
+    assert len(nodes) == 1
+    assert nodes[0].params.get("active_probe_authorized") is not True
+
+
 def test_static_candidates_never_export_credentials():
     node = Node("ss", "n", "example.com", 8388,
                 {"password": "must-not-leak", "uuid": "also-secret"})
@@ -111,18 +129,26 @@ def test_online_unauthorized_nodes_are_audit_only_and_preserve_subscriptions(
     node = Node("ss", "public-node", "example.com", 8388, {"password": "secret"})
     node.source = "public:test"
     args = _pipeline_args(tmp_path)
+    args.no_probe = False
     output = tmp_path / "output"
+    probed = []
 
     async def fake_fetch_all(_specs):
         return [node], []
 
+    async def fake_probe(nodes, _filters):
+        probed.extend(nodes)
+        return {}
+
     monkeypatch.setattr(pipeline, "fetch_all", fake_fetch_all)
     monkeypatch.setattr(pipeline, "precheck", lambda nodes, _filters: (nodes, []))
+    monkeypatch.setattr(pipeline, "probe_nodes", fake_probe)
 
     report = asyncio.run(pipeline.run_pipeline(args))
 
     assert report["status"] == "audit_only_no_authorized_nodes"
     assert report["stats"]["subscription_updated"] is False
+    assert probed == []
     assert (output / "clash.yaml").read_text(encoding="utf-8") == "previous-clash"
     assert (output / "sub.base64").read_text(encoding="utf-8") == "previous-subscription"
     candidates = json.loads((output / "candidates.json").read_text(encoding="utf-8"))
