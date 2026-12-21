@@ -33,7 +33,7 @@ def test_classify_ip_unknown():
 
 
 def test_safety_level():
-    assert safety_level(_node()) == "safe"
+    assert safety_level(_node()) == "unknown"\n    assert safety_level(_node(intel_status="verified")) == "safe"\n    assert safety_level(_node(intel_status="verified", dnsbl_hit=True)) == "suspicious"
     assert safety_level(_node(proxy=True)) == "suspicious"
     assert safety_level(_node(hosting=True)) == "suspicious"
     assert safety_level(_node(self_signed=True)) == "unsafe"
