@@ -24,8 +24,8 @@ def test_classify_ip_datacenter():
     assert classify_ip({"as": "AS4134 CHINANET", "hosting": True}) == "datacenter"
 
 
-def test_classify_ip_residential():
-    assert classify_ip({"as": "AS4766 Korea Telecom", "hosting": False}) == "residential"
+def test_country_or_asn_does_not_prove_residential():
+    assert classify_ip({"as": "AS4766 Korea Telecom", "hosting": False}) == "unknown"
 
 
 def test_classify_ip_unknown():
