@@ -135,6 +135,19 @@ def test_auto_group_prefers_resistant_nodes():
     assert len(groups["📦 全部节点"]["proxies"]) == 15
 
 
+def test_auto_group_includes_pinned_plain_nodes():
+    resistant = [Node("vless", f"r{i}", f"10.0.0.{i}", 443, {"uuid": f"u{i}", "tls": True})
+                 for i in range(12)]
+    plain = [Node("ss", f"p{i}", f"10.1.0.{i}", 8388,
+                  {"cipher": "aes-256-gcm", "password": "p"}) for i in range(3)]
+    plain[0].params["pinned"] = True
+    groups = {g["name"]: g for g in yaml.safe_load(render_clash(resistant + plain, {}))["proxy-groups"]}
+    auto = groups["🚀 自动"]["proxies"]
+    assert len(auto) == 13
+    assert "p0" in auto
+    assert "p1" not in auto
+
+
 def test_auto_group_falls_back_when_few_resistant():
     resistant = [Node("vless", f"r{i}", f"10.0.0.{i}", 443, {"uuid": f"u{i}", "tls": True})
                  for i in range(3)]

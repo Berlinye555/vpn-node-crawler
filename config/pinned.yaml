@@ -1,4 +1,4 @@
-# 固定保留节点：本地实测确认可用，每次抓取后并入候选池。
+# 固定保留节点：历史与本地实测确认可用，每次抓取后并入候选池。
 # 仍需通过预检/alive 实测；通过后在 quality 阶段优先保留，不占 300 总量与单国名额。
 proxies:
 - password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -74,6 +74,18 @@ proxies:
 - name: 🇮🇹 意大利 12 🟡
   type: ss
   server: 202.50.253.63
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇮🇹 意大利 11 🟡
+  type: ss
+  server: 202.50.253.45
+  port: 2999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇮🇹 意大利 12 🟡
+  type: ss
+  server: 202.50.253.119
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=

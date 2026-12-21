@@ -241,8 +241,11 @@ def is_resistant(node: Node) -> bool:
 
 def _build_groups(nodes: list[Node], names: list[str]) -> list[dict]:
     resistant = [name for node, name in zip(nodes, names) if is_resistant(node)]
+    # 钉住节点本地实测可用，即使协议是明文也放进自动组，避免被协议过滤藏起来
+    pinned = [name for node, name in zip(nodes, names) if node.params.get("pinned")]
+    auto_pool = resistant + [name for name in pinned if name not in set(resistant)]
     # 抗封锁节点太少时不做拆分，否则默认组会只剩个位数
-    auto_members = resistant if len(resistant) >= 10 else list(names)
+    auto_members = auto_pool if len(resistant) >= 10 else list(names)
     groups: list[dict] = [
         {**URLTEST_OPTS, "name": AUTO_GROUP, "proxies": auto_members},
     ]
