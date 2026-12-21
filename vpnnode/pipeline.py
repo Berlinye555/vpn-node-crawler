@@ -22,7 +22,7 @@ from vpnnode.filters.precheck import precheck
 from vpnnode.filters.probe import ProbeResult, probe_nodes
 from vpnnode.filters.quality import apply_quality
 from vpnnode.filters.reputation import apply_reputation
-from vpnnode.history import append_history, render_markdown
+from vpnnode.history import append_history, render_markdown, update_node_history
 from vpnnode.models import Node
 from vpnnode.renderers.base64_sub import render_base64
 from vpnnode.renderers.clash import country_label, is_resistant, is_trusted_source, render_clash
@@ -107,7 +107,7 @@ def _sample_rejections(rejected: list[tuple[Node, str]], limit: int = 200) -> li
     samples = []
     for node, reason in rejected[:limit]:
         samples.append({
-            "name": node.name,
+            "fingerprint": node.fingerprint,\n            "name": node.name,
             "protocol": node.protocol,
             "server": node.server,
             "port": node.port,
@@ -381,6 +381,12 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     }
     records = append_history(output_dir / "history.jsonl", record)
     (output_dir / "history.md").write_text(render_markdown(records), encoding="utf-8")
+    report["stats"]["node_history"] = update_node_history(
+        output_dir / "node_history.json", kept, record["date"]
+    )
+    (output_dir / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     if not getattr(args, "no_upload", False):
         uploaded = upload_outputs(output_dir)
