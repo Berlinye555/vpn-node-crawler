@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-21T09:04:44.540081+00:00",
+  "generated_at": "2026-12-21T09:25:49.293157+00:00",
   "mode": "online",
   "stats": {
     "fetched": {
-      "total": 32775,
+      "total": 33088,
       "specs": 4,
       "urls": 18
     },
     "fetched_by_source": {
       "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 8981,
       "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 5365,
-      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 3104,
+      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 3413,
       "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 2835,
       "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 2564,
       "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 1992,
@@ -21,7 +21,7 @@
       "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 434,
       "v2ray_official": 381,
       "https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/jingfu": 267,
-      "ar14n24b": 240,
+      "ar14n24b": 247,
       "v2ray_extractor": 205,
       "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 200,
       "farah_vpn": 200,
@@ -50,30 +50,30 @@
       "oneclickvpnkeys": 54,
       "PrivateVPNs": 52,
       "VlessConfig": 52,
-      "v2ray_confing33": 44,
+      "v2ray_confing33": 40,
       "i10vpn": 30,
       "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml": 27,
       "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub": 23,
       "https://raw.githubusercontent.com/freefq/free/master/v2": 14,
-      "local": 12
+      "local": 13
     },
     "aggregate": {
-      "input": 32775,
-      "unique": 13465,
-      "duplicates": 19310,
+      "input": 33088,
+      "unique": 13470,
+      "duplicates": 19618,
       "by_source": {
-        "pinned": 12,
-        "github": 12942,
-        "subscription": 54,
-        "telegram": 457
+        "pinned": 13,
+        "github": 12949,
+        "subscription": 55,
+        "telegram": 453
       },
       "by_protocol": {
-        "ss": 2201,
-        "vmess": 2989,
-        "vless": 7010,
+        "ss": 2200,
+        "vless": 7012,
+        "vmess": 2994,
         "trojan": 678,
         "hysteria": 10,
-        "hysteria2": 535,
+        "hysteria2": 534,
         "anytls": 9,
         "http": 27,
         "wireguard": 1,
@@ -82,10 +82,10 @@
       }
     },
     "precheck": {
-      "kept": 11435,
-      "rejected": 2030,
+      "kept": 11441,
+      "rejected": 2029,
       "reasons": {
-        "insecure_tls": 1925,
+        "insecure_tls": 1924,
         "private_address": 16,
         "unsupported_protocol": 52,
         "weak_cipher": 31,
@@ -93,99 +93,99 @@
       }
     },
     "probe": {
-      "probed": 11435,
-      "failed": 3551,
-      "bad_cert": 353,
-      "ws_dead": 1658
+      "probed": 11441,
+      "failed": 3586,
+      "bad_cert": 358,
+      "ws_dead": 1661
     },
     "reputation": {
       "enabled": true,
-      "resolved_ips": 7995,
-      "dnsbl_hits": 0,
-      "dnsbl_unverified": 6495,
+      "resolved_ips": 7992,
+      "dnsbl_hits": 189,
+      "dnsbl_unverified": 6492,
       "unverified": 461,
-      "rejected": 0
+      "rejected": 291
     },
     "alive": {
-      "input": 11435,
-      "tested": 9035,
-      "reliable": 2841,
-      "dead": 6194,
+      "input": 11150,
+      "tested": 8950,
+      "reliable": 2829,
+      "dead": 6121,
       "unstable": 0,
       "samples": 1
     },
     "exit_probe": {
-      "tested": 2841,
-      "resolved": 2755,
+      "tested": 2829,
+      "resolved": 2760,
       "batches": 10,
       "failed_batches": 0
     },
     "quality": {
       "kept": 600,
-      "rejected": 2241,
+      "rejected": 2229,
       "reasons": {
-        "connect_failed": 8,
-        "ws_dead": 16,
+        "ws_dead": 13,
+        "connect_failed": 13,
         "slow_handshake": 1,
-        "bad_certificate": 1,
-        "over_group_limit": 1294,
-        "over_total_limit": 921
+        "bad_certificate": 7,
+        "over_group_limit": 1331,
+        "over_total_limit": 864
       }
     },
     "tagging": {
-      "queried": 440,
-      "resolved": 440,
-      "dnsbl_hits": 23,
+      "queried": 442,
+      "resolved": 442,
+      "dnsbl_hits": 95,
       "dnsbl_by_zone": {
-        "dnsbl.dronebl.org": 20,
-        "bl.spamcop.net": 5
+        "zen.spamhaus.org": 88,
+        "dnsbl.dronebl.org": 16,
+        "bl.spamcop.net": 2
       },
       "by_ip_type": {
-        "residential": 244,
-        "datacenter": 314,
-        "unknown": 23,
-        "cdn": 13,
-        "mobile": 6
+        "datacenter": 310,
+        "residential": 259,
+        "unknown": 15,
+        "cdn": 8,
+        "mobile": 8
       },
       "by_safety": {
-        "suspicious": 480,
-        "safe": 120
+        "suspicious": 484,
+        "safe": 116
       },
       "by_latency": {
-        "fast": 158,
-        "medium": 442
+        "fast": 156,
+        "medium": 444
       },
-      "ip_score_avg": 65.1
+      "ip_score_avg": 59.8
     },
     "final": 600,
     "final_by_source": {
-      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 127,
-      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 101,
-      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 77,
-      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 76,
-      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 63,
-      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 48,
-      "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 44,
-      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 30,
-      "local": 12,
-      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 6,
-      "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt": 6,
-      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 3,
-      "v2ray_official": 3,
-      "https://leidahub.top/clash.yaml": 2,
-      "https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt": 1,
-      "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub": 1
+      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 133,
+      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 97,
+      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 86,
+      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 82,
+      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 74,
+      "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 45,
+      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 32,
+      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 18,
+      "local": 13,
+      "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt": 5,
+      "https://leidahub.top/clash.yaml": 5,
+      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 4,
+      "https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt": 3,
+      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 2,
+      "ar14n24b": 1
     },
     "timings": {
-      "fetch": 10.9,
+      "fetch": 8.2,
       "aggregate": 0.1,
       "precheck": 0.1,
-      "probe": 113.8,
-      "reputation": 146.6,
-      "alive": 151.6,
-      "exit": 90.7,
+      "probe": 118.0,
+      "reputation": 165.8,
+      "alive": 191.6,
+      "exit": 87.9,
       "quality": 0.0,
-      "intel": 11.2
+      "intel": 11.8
     }
   },
   "failed_sources": [],
