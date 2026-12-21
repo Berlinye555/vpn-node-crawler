@@ -1,5 +1,5 @@
-# 固定保留节点：历史与本地实测确认可用，每次抓取后并入候选池。
-# 仍需通过预检/alive 实测；通过后在 quality 阶段优先保留，不占 300 总量与单国名额。
+# 固定保留节点：用户指定或本地实测确认可用，每次抓取后并入候选池。
+# 仍需通过预检/alive 实测；通过后在 quality 阶段优先保留，不占总量与单国名额。
 proxies:
 - password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   skip-cert-verify: false
@@ -89,3 +89,16 @@ proxies:
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 德国 11 🟡 🏠
+  type: vless
+  server: 170.62.194.102
+  port: 443
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: anytype.io
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  client-fingerprint: chrome
