@@ -173,7 +173,8 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
         node.params["tags"] = apply_tags(node)
 
     stats = {
-        "queried": len(query_ips),\n        "reused_entry_intel": sum(1 for node in nodes if node.params.get("exit_ip") == node.params.get("entry_ip") and node.params.get("entry_intel")),
+        "queried": len(query_ips),
+        "reused_entry_intel": sum(1 for node in nodes if node.params.get("exit_ip") == node.params.get("entry_ip") and node.params.get("entry_intel")),
         "resolved": len(info),
         "dnsbl_hits": len(hits),
         "dnsbl_by_zone": by_zone,
