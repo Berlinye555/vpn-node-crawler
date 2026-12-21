@@ -270,6 +270,9 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     report["stats"]["precheck"] = {"kept": len(nodes), "rejected": len(rejected),
                                    "reasons": _reason_counts(rejected)}
     mark("precheck")
+    authorized_before_reputation = sum(
+        1 for node in nodes if node.params.get("active_probe_authorized") is True
+    )
 
     if args.no_reputation:
         report["stats"]["reputation"] = {"skipped": True}
@@ -285,6 +288,7 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
         authorized_nodes = [node for node in nodes
                             if node.params.get("active_probe_authorized") is True]
         report["stats"]["authorization"] = {
+            "authorized_before_reputation": authorized_before_reputation,
             "authorized_for_active_probe": len(authorized_nodes),
             "static_only": len(static_candidates),
             "policy": "explicit_opt_in_only",
@@ -402,6 +406,21 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
         (output_dir / "report.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+        if (not args.offline
+                and report.get("stats", {}).get("authorization", {}).get(
+                    "authorized_before_reputation", 0
+                ) == 0):
+            report["status"] = "audit_only_no_authorized_nodes"
+            report["stats"]["subscription_updated"] = False
+            (output_dir / "report.json").write_text(
+                json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            log.warning(
+                "no explicitly authorized sources; static candidates saved, "
+                "previous subscription files left untouched"
+            )
+            print(json.dumps(report["stats"], ensure_ascii=False, indent=2))
+            return report
         raise InsufficientNodes(f"final node count {len(kept)} < min_nodes {min_nodes}")
 
     (output_dir / "clash.yaml").write_text(render_clash(kept, filters), encoding="utf-8")
