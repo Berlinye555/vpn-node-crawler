@@ -120,7 +120,7 @@ def render_markdown(records: list[dict], days: int = 14) -> str:
         "",
         f"最近 {len(recent)} 次运行。由流水线自动生成，勿手工编辑。",
         "",
-        "| 日期 | 抓取 | 安全过滤 | WS 死 | 真实可用 | 最终 | 耗时 |",
+        "| 日期 | 抓取 | 静态通过 | 基础探测失败 | 真实可用 | 最终 | 耗时 |",
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for item in recent:
@@ -129,7 +129,7 @@ def render_markdown(records: list[dict], days: int = 14) -> str:
                 date=item.get("date", "-"),
                 fetched=item.get("fetched", 0),
                 precheck=item.get("precheck", 0),
-                ws_dead=item.get("ws_dead", 0),
+                ws_dead=item.get("probe_failed", item.get("ws_dead", 0)),
                 alive=item.get("alive_reliable", 0),
                 final=item.get("final", 0),
                 seconds=item.get("total_seconds", "-"),
