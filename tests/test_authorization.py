@@ -28,3 +28,17 @@ def test_static_candidates_never_export_credentials():
     assert rows[0]["active_probe"] == "not_authorized"
     assert "password" not in rows[0]
     assert "uuid" not in rows[0]
+
+
+def test_aggregate_preserves_authorization_for_duplicate_fingerprint():
+    from vpnnode.aggregator import aggregate
+
+    public = Node("ss", "public", "example.com", 8388, {"password": "secret"})
+    authorized = Node("ss", "authorized", "example.com", 8388,
+                      {"password": "secret", "active_probe_authorized": True})
+    kept, stats = aggregate([public, authorized])
+
+    assert stats["duplicates"] == 1
+    assert len(kept) == 1
+    assert kept[0].params["active_probe_authorized"] is True
+    assert kept[0].params["active_probe_authorized_by"] == authorized.source
