@@ -65,3 +65,12 @@ def test_not_audit_only_when_authorized_nodes_remain():
         "static_only": 12,
     }}}
     assert _has_no_authorized_nodes_after_reputation(report) is False
+
+
+
+def test_empty_online_result_blocks_subscription_write():
+    from vpnnode.pipeline import _is_empty_online_result
+
+    assert _is_empty_online_result(offline=False, final_count=0) is True
+    assert _is_empty_online_result(offline=False, final_count=1) is False
+    assert _is_empty_online_result(offline=True, final_count=0) is False
