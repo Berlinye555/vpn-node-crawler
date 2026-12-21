@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import asyncio
+import base64
+import os
+import re
 import logging
 import ssl
 import time
@@ -78,6 +81,29 @@ async def _tls_connect(host: str, port: int, sni: str, timeout: float) -> tuple[
         return False, "tls_timeout"
     except Exception as exc:
         return False, f"tls:{type(exc).__name__}"
+
+
+STATUS_RE = re.compile(rb"HTTP/\\d(?:\\.\\d)?\\s+(\\d{3})")
+
+
+def build_ws_request(path: str, host: str, key: str | None = None) -> str:
+    """Compatibility helper; the live probe pipeline delegates WS validation to Mihomo."""
+    key = key or base64.b64encode(os.urandom(16)).decode()
+    return (
+        f"GET {path or '/'} HTTP/1.1\\r\\n"
+        f"Host: {host}\\r\\n"
+        "Upgrade: websocket\\r\\n"
+        "Connection: Upgrade\\r\\n"
+        f"Sec-WebSocket-Key: {key}\\r\\n"
+        "Sec-WebSocket-Version: 13\\r\\n"
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\\r\\n"
+        "\\r\\n"
+    )
+
+
+def parse_http_status(line: bytes) -> int | None:
+    match = STATUS_RE.match(line)
+    return int(match.group(1)) if match else None
 
 
 async def _probe_once(node: Node, timeout: float) -> ProbeResult:
