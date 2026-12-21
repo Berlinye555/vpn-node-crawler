@@ -169,7 +169,7 @@ def export_nodes(nodes: list[Node]) -> list[dict]:
             "latency_ms": p.get("latency_ms"),
             "latency_level": p.get("latency_level", ""),
             "safety": p.get("safety", ""),
-            "ip_score": p.get("ip_score", 0),
+            "ip_score": p.get("ip_score", 0),\n            "ip_risk_reference_score": p.get("ip_score", 0),\n            "intel_status": p.get("intel_status", "unknown"),
             "tags": p.get("tags", []),
         })
     return rows
