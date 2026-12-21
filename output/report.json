@@ -1,14 +1,17 @@
 {
-  "generated_at": "2026-12-21T06:42:09.368648+00:00",
+  "generated_at": "2026-12-21T09:04:44.540081+00:00",
   "mode": "online",
   "stats": {
     "fetched": {
-      "total": 17857,
+      "total": 32775,
       "specs": 4,
-      "urls": 15
+      "urls": 18
     },
     "fetched_by_source": {
+      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 8981,
       "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 5365,
+      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 3104,
+      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 2835,
       "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 2564,
       "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 1992,
       "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 1656,
@@ -18,18 +21,18 @@
       "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 434,
       "v2ray_official": 381,
       "https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/jingfu": 267,
-      "ar14n24b": 236,
+      "ar14n24b": 240,
       "v2ray_extractor": 205,
       "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 200,
       "farah_vpn": 200,
       "https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt": 199,
-      "soskeynet": 166,
+      "soskeynet": 168,
       "v2ray1_ng": 165,
       "https://raw.githubusercontent.com/xiyaowong/freeFQ/main/v2ray": 160,
-      "prrofile_purple": 156,
-      "vpnsal": 139,
-      "daily_configs": 136,
+      "prrofile_purple": 149,
+      "daily_configs": 141,
       "icv2ray": 135,
+      "vpnsal": 133,
       "gh_v2rayng": 126,
       "irv2rey": 126,
       "shadowsocks_phs": 120,
@@ -37,16 +40,16 @@
       "hopev2ray": 103,
       "v2ry_proxy": 101,
       "bigsmoke_config": 97,
+      "v2raybaaz": 97,
       "vpnv2r4y": 94,
-      "v2raybaaz": 92,
-      "shh_proxy": 80,
+      "shh_proxy": 79,
       "v2rayargon": 68,
       "clashv8": 63,
       "xlyv2ray": 61,
-      "PrivateVPNs": 54,
-      "VlessConfig": 54,
       "vmesskhodam": 54,
       "oneclickvpnkeys": 54,
+      "PrivateVPNs": 52,
+      "VlessConfig": 52,
       "v2ray_confing33": 44,
       "i10vpn": 30,
       "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml": 27,
@@ -55,22 +58,22 @@
       "local": 12
     },
     "aggregate": {
-      "input": 17857,
-      "unique": 10310,
-      "duplicates": 7547,
+      "input": 32775,
+      "unique": 13465,
+      "duplicates": 19310,
       "by_source": {
         "pinned": 12,
-        "github": 9183,
-        "subscription": 107,
-        "telegram": 1008
+        "github": 12942,
+        "subscription": 54,
+        "telegram": 457
       },
       "by_protocol": {
-        "ss": 1422,
-        "vmess": 2813,
-        "vless": 4968,
-        "trojan": 548,
+        "ss": 2201,
+        "vmess": 2989,
+        "vless": 7010,
+        "trojan": 678,
         "hysteria": 10,
-        "hysteria2": 507,
+        "hysteria2": 535,
         "anytls": 9,
         "http": 27,
         "wireguard": 1,
@@ -79,106 +82,110 @@
       }
     },
     "precheck": {
-      "kept": 8313,
-      "rejected": 1997,
+      "kept": 11435,
+      "rejected": 2030,
       "reasons": {
-        "insecure_tls": 1892,
-        "private_address": 15,
+        "insecure_tls": 1925,
+        "private_address": 16,
         "unsupported_protocol": 52,
         "weak_cipher": 31,
-        "unsupported_flow": 7
+        "unsupported_flow": 6
       }
     },
     "probe": {
-      "probed": 8313,
-      "failed": 2291,
-      "bad_cert": 281,
-      "ws_dead": 1083
+      "probed": 11435,
+      "failed": 3551,
+      "bad_cert": 353,
+      "ws_dead": 1658
     },
     "reputation": {
       "enabled": true,
-      "resolved_ips": 6136,
-      "dnsbl_hits": 181,
-      "dnsbl_unverified": 4636,
-      "unverified": 179,
-      "rejected": 279
+      "resolved_ips": 7995,
+      "dnsbl_hits": 0,
+      "dnsbl_unverified": 6495,
+      "unverified": 461,
+      "rejected": 0
     },
     "alive": {
-      "input": 8034,
-      "tested": 5834,
-      "reliable": 2116,
-      "dead": 3718,
+      "input": 11435,
+      "tested": 9035,
+      "reliable": 2841,
+      "dead": 6194,
       "unstable": 0,
       "samples": 1
     },
     "exit_probe": {
-      "tested": 2116,
-      "resolved": 2064,
-      "batches": 8,
+      "tested": 2841,
+      "resolved": 2755,
+      "batches": 10,
       "failed_batches": 0
     },
     "quality": {
-      "kept": 300,
-      "rejected": 1816,
+      "kept": 600,
+      "rejected": 2241,
       "reasons": {
-        "ws_dead": 17,
-        "connect_failed": 2,
+        "connect_failed": 8,
+        "ws_dead": 16,
+        "slow_handshake": 1,
         "bad_certificate": 1,
-        "over_group_limit": 620,
-        "over_total_limit": 1176
+        "over_group_limit": 1294,
+        "over_total_limit": 921
       }
     },
     "tagging": {
-      "queried": 219,
-      "resolved": 219,
-      "dnsbl_hits": 57,
+      "queried": 440,
+      "resolved": 440,
+      "dnsbl_hits": 23,
       "dnsbl_by_zone": {
-        "zen.spamhaus.org": 54,
-        "bl.spamcop.net": 1,
-        "dnsbl.dronebl.org": 11
+        "dnsbl.dronebl.org": 20,
+        "bl.spamcop.net": 5
       },
       "by_ip_type": {
-        "residential": 81,
-        "datacenter": 214,
-        "unknown": 2,
-        "cdn": 3
+        "residential": 244,
+        "datacenter": 314,
+        "unknown": 23,
+        "cdn": 13,
+        "mobile": 6
       },
       "by_safety": {
-        "safe": 46,
-        "suspicious": 254
+        "suspicious": 480,
+        "safe": 120
       },
       "by_latency": {
-        "fast": 265,
-        "medium": 35
+        "fast": 158,
+        "medium": 442
       },
-      "ip_score_avg": 53.6
+      "ip_score_avg": 65.1
     },
-    "final": 300,
+    "final": 600,
     "final_by_source": {
-      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 87,
-      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 69,
-      "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 42,
-      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 36,
-      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 24,
-      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 15,
+      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 127,
+      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 101,
+      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 77,
+      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 76,
+      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 63,
+      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 48,
+      "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 44,
+      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 30,
       "local": 12,
-      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 6,
-      "https://leidahub.top/clash.yaml": 4,
-      "ar14n24b": 2,
-      "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub": 1,
-      "gh_v2rayng": 1,
-      "v2ray1_ng": 1
+      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 6,
+      "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt": 6,
+      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 3,
+      "v2ray_official": 3,
+      "https://leidahub.top/clash.yaml": 2,
+      "https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt": 1,
+      "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub": 1
     },
     "timings": {
-      "fetch": 8.9,
+      "fetch": 10.9,
       "aggregate": 0.1,
       "precheck": 0.1,
-      "probe": 81.0,
-      "reputation": 111.6,
-      "alive": 130.9,
-      "exit": 68.9,
+      "probe": 113.8,
+      "reputation": 146.6,
+      "alive": 151.6,
+      "exit": 90.7,
       "quality": 0.0,
-      "intel": 5.6
+      "intel": 11.2
     }
   },
   "failed_sources": [],
