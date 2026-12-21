@@ -10,7 +10,7 @@ from collections import Counter
 from vpnnode.fetch import fetch_text
 from vpnnode.models import Node
 from vpnnode.parsers.links import URI_RE
-from vpnnode.sources.common import parse_any_text, strip_html
+from vpnnode.sources.common import parse_any_text, safe_url_for_log, strip_html
 
 log = logging.getLogger(__name__)
 
@@ -34,10 +34,6 @@ def _extract_oldest_id(html: str) -> int | None:
 
 
 HREF_RE = re.compile(r'href="([^"]+)"')
-MESSAGE_TEXT_RE = re.compile(
-    r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', re.S)
-
-
 def _link_hosts(html: str, limit: int = 6) -> dict[str, int]:
     hosts: Counter = Counter()
     for href in HREF_RE.findall(html):
@@ -48,13 +44,6 @@ def _link_hosts(html: str, limit: int = 6) -> dict[str, int]:
         if host and host != "t.me":
             hosts[host] += 1
     return dict(hosts.most_common(limit))
-
-
-def _first_message_text(html: str, limit: int = 200) -> str:
-    match = MESSAGE_TEXT_RE.search(html)
-    if not match:
-        return ""
-    return re.sub(r"\s+", " ", strip_html(match.group(1))).strip()[:limit]
 
 
 def _diagnose(channel: str, page: int, html: str, cleaned: str, nodes: list[Node]) -> dict:
@@ -72,7 +61,6 @@ def _diagnose(channel: str, page: int, html: str, cleaned: str, nodes: list[Node
         "photos": html.count("tgme_widget_message_photo"),
         "link_previews": html.count("tgme_widget_message_link_preview"),
         "link_hosts": _link_hosts(html),
-        "text_sample": _first_message_text(html),
     }
 
 
@@ -87,8 +75,13 @@ async def _fetch_channel(channel: str, spec: dict, diag: list[dict]) -> list[Nod
         try:
             html = await fetch_text(url, timeout=timeout)
         except Exception as exc:
-            log.warning("telegram source failed: %s (%s)", url, exc)
-            diag.append({"channel": channel, "page": page, "error": str(exc)[:160]})
+            log.warning(
+                "telegram source failed: %s (%s)",
+                safe_url_for_log(url), type(exc).__name__,
+            )
+            diag.append({
+                "channel": channel, "page": page, "error": type(exc).__name__,
+            })
             break
         cleaned = strip_html(html)
         batch = parse_any_text(cleaned)
