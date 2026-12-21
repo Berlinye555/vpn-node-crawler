@@ -143,6 +143,10 @@ def _has_no_authorized_nodes_after_reputation(report: dict) -> bool:
     return authorization.get("authorized_for_active_probe", 0) == 0
 
 
+def _is_empty_online_result(offline: bool, final_count: int) -> bool:
+    return not offline and final_count == 0
+
+
 def assign_display_names(nodes: list[Node]) -> None:
     """统一命名：{国旗} {地区} {序号}，序号按探测延迟升序（quality 已排序）。"""
     counters: dict[str, int] = {}
@@ -420,6 +424,14 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
         )
         print(json.dumps(report["stats"], ensure_ascii=False, indent=2))
         return report
+
+    if _is_empty_online_result(args.offline, len(kept)):
+        (output_dir / "report.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        raise InsufficientNodes(
+            "no nodes survived active probing and quality filters; previous subscription kept"
+        )
 
     if len(kept) < min_nodes:
         (output_dir / "report.json").write_text(
