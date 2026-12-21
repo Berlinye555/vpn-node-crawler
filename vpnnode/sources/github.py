@@ -37,7 +37,7 @@ async def fetch_source(spec: dict) -> list[Node]:
         batch = parse_any_text(text)
         for node in batch:
             node.source = f"github:{url}"
-        log.info("github %s -> %d nodes", url, len(batch))
+        log.info("github %s -> %d nodes", safe_url_for_log(url), len(batch))
         return batch
 
     batches = await asyncio.gather(*(one(url) for url in urls))
