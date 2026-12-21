@@ -122,13 +122,19 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
     fast_ms = int(cfg.get("latency_fast_ms", 300))
     slow_ms = int(cfg.get("latency_slow_ms", 800))
 
+    # Reuse entry-IP intelligence when the real exit is the same IP.
+    # A CDN/tunnel with a different exit IP still receives a fresh lookup.
+    info: dict[str, dict] = {}
     query_ips: list[str] = []
     for node in nodes:
         ip = node.params.get("exit_ip") or ""
-        if ip and ip not in query_ips:
+        if not ip:
+            continue
+        if ip == node.params.get("entry_ip") and node.params.get("entry_intel"):
+            info[ip] = node.params["entry_intel"]
+        elif ip not in query_ips:
             query_ips.append(ip)
 
-    info: dict[str, dict] = {}
     batch_size = int(cfg.get("intel_batch_size", 100))
     for start in range(0, len(query_ips), batch_size):
         chunk = query_ips[start:start + batch_size]
@@ -136,7 +142,13 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
         if start + batch_size < len(query_ips):
             await asyncio.sleep(1.5)
 
-    hits, by_zone, checked_ips = await _dnsbl_lookup(query_ips, list(cfg.get("intel_dnsbl_zones") or []))
+    dnsbl_ips = list(dict.fromkeys(
+        (node.params.get("exit_ip") or "") for node in nodes
+        if node.params.get("exit_ip")
+    ))
+    hits, by_zone, checked_ips = await _dnsbl_lookup(
+        dnsbl_ips, list(cfg.get("intel_dnsbl_zones") or [])
+    )
 
     for node in nodes:
         ip = node.params.get("exit_ip") or ""
@@ -161,7 +173,7 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
         node.params["tags"] = apply_tags(node)
 
     stats = {
-        "queried": len(query_ips),
+        "queried": len(query_ips),\n        "reused_entry_intel": sum(1 for node in nodes if node.params.get("exit_ip") == node.params.get("entry_ip") and node.params.get("entry_intel")),
         "resolved": len(info),
         "dnsbl_hits": len(hits),
         "dnsbl_by_zone": by_zone,
