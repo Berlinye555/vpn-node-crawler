@@ -130,4 +130,4 @@ https://gcore.jsdelivr.net/gh/Berlinye555/vpn-node-crawler@main/output/sub.base6
 
 ### 主动探测授权
 
-在线采集到的公开节点默认只做静态检查和公开情报匹配，不会被主动连接。只有确实拥有节点或取得明确测试授权时，才在对应 `config/sources.yaml` 来源项添加 `active_probe_authorized: true`。未授权节点会进入 `output/candidates.json`，不会进入推荐订阅。详见 [V2.0 重构说明](docs/V2.0-refactor.md)。
+在线采集到的公开节点默认只做静态检查和公开情报匹配，不会被主动连接。只有确实拥有节点或取得明确测试授权时，才在对应 `config/sources.yaml` 来源项添加 `active_probe_authorized: true`。未授权节点会进入 `output/candidates.json`，不会进入推荐订阅。当前仓库没有开启任何来源授权，`pinned_active_probe_authorized` 也为 `false`，因此定时任务会处于审计模式，保留上一份订阅而不刷新它。手动运行 `tools/local_check.py` 也只应针对自有或明确获准测试的节点。详见 [V2.0 重构说明](docs/V2.0-refactor.md)。
