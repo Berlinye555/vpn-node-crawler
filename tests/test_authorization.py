@@ -42,3 +42,26 @@ def test_aggregate_preserves_authorization_for_duplicate_fingerprint():
     assert len(kept) == 1
     assert kept[0].params["active_probe_authorized"] is True
     assert kept[0].params["active_probe_authorized_by"] == authorized.source
+
+
+
+def test_audit_only_when_reputation_removes_all_authorized_nodes():
+    from vpnnode.pipeline import _has_no_authorized_nodes_after_reputation
+
+    report = {"stats": {"authorization": {
+        "authorized_before_reputation": 3,
+        "authorized_for_active_probe": 0,
+        "static_only": 12,
+    }}}
+    assert _has_no_authorized_nodes_after_reputation(report) is True
+
+
+def test_not_audit_only_when_authorized_nodes_remain():
+    from vpnnode.pipeline import _has_no_authorized_nodes_after_reputation
+
+    report = {"stats": {"authorization": {
+        "authorized_before_reputation": 3,
+        "authorized_for_active_probe": 1,
+        "static_only": 12,
+    }}}
+    assert _has_no_authorized_nodes_after_reputation(report) is False
