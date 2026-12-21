@@ -205,3 +205,25 @@ def test_offline_empty_result_is_not_blocked_by_online_fail_closed_guard(
     assert report["stats"]["final"] == 0
     assert (output / "clash.yaml").exists()
     assert (output / "sub.base64").read_text(encoding="utf-8") == ""
+
+
+
+def test_public_source_metadata_redacts_credentials_and_tokens():
+    from vpnnode.pipeline import _safe_source_spec, _short_source
+
+    spec = {
+        "type": "subscription",
+        "url": "https://user:password@example.com/private/path?token=secret#fragment",
+        "headers": {"Authorization": "Bearer header-secret"},
+        "active_probe_authorized": True,
+    }
+
+    safe = _safe_source_spec(spec)
+    assert safe == {
+        "type": "subscription",
+        "url": "https://example.com",
+        "active_probe_authorized": True,
+    }
+    assert _short_source(
+        "subscription:https://user:password@example.com/private/path?token=secret"
+    ) == "subscription:https://example.com"
