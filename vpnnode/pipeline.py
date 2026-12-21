@@ -258,7 +258,8 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
             "probed": len(results),
             "failed": sum(1 for r in results.values() if not r.ok),
             "bad_cert": sum(1 for r in results.values() if r.tls_ok is False),
-            "ws_dead": 0,  # deprecated: WS end-to-end validation is handled by Mihomo\n            "ws_validation": "mihomo_alive",
+            "ws_dead": 0,  # deprecated: WS end-to-end validation is handled by Mihomo
+            "ws_validation": "mihomo_alive",
         }
 
     mark("probe")
