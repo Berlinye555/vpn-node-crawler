@@ -60,7 +60,9 @@ def _dnsbl_zones_hit(ip: str, zones: list[str]) -> tuple[list[str], bool]:
     except ValueError:
         return [], False
     if parsed.version != 4:
-        return [], True
+        # 当前只实现 IPv4 DNSBL 反向查询。IPv6 未实际查询，不能把它记作
+        # checked，否则上层会把“未覆盖”误判为“已验证无命中”。
+        return [], False
     reversed_ip = ".".join(reversed(str(parsed).split(".")))
     checked = False
     hits: list[str] = []
