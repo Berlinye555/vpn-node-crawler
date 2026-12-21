@@ -242,7 +242,9 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
             pinned_nodes = parse_any_text(pinned_path.read_text(encoding="utf-8"))
             for node in pinned_nodes:
                 node.source = "pinned:local"
-                node.params["pinned"] = True\n                if filters.get("pinned_active_probe_authorized") is True:\n                    node.params["active_probe_authorized"] = True
+                node.params["pinned"] = True
+                if filters.get("pinned_active_probe_authorized") is True:
+                    node.params["active_probe_authorized"] = True
             nodes = pinned_nodes + nodes
             log.info("pinned %d nodes from %s", len(pinned_nodes), pinned_path)
         report["failed_sources"] = failed
