@@ -74,3 +74,108 @@ def test_empty_online_result_blocks_subscription_write():
     assert _is_empty_online_result(offline=False, final_count=0) is True
     assert _is_empty_online_result(offline=False, final_count=1) is False
     assert _is_empty_online_result(offline=True, final_count=0) is False
+
+
+
+def _pipeline_args(tmp_path, *, offline=""):
+    import argparse
+
+    config = tmp_path / "config"
+    config.mkdir()
+    (config / "sources.yaml").write_text("sources: []\n", encoding="utf-8")
+    (config / "filters.yaml").write_text("intel_enabled: false\n", encoding="utf-8")
+    output = tmp_path / "output"
+    output.mkdir()
+    (output / "clash.yaml").write_text("previous-clash", encoding="utf-8")
+    (output / "sub.base64").write_text("previous-subscription", encoding="utf-8")
+    return argparse.Namespace(
+        config=str(config),
+        out=str(output),
+        offline=offline,
+        mihomo="",
+        allow_unverified=True,
+        no_probe=True,
+        no_reputation=True,
+        no_upload=True,
+        min_nodes=0,
+        verbose=False,
+    )
+
+
+def test_online_unauthorized_nodes_are_audit_only_and_preserve_subscriptions(
+    tmp_path, monkeypatch
+):
+    import json
+    from vpnnode import pipeline
+
+    node = Node("ss", "public-node", "example.com", 8388, {"password": "secret"})
+    node.source = "public:test"
+    args = _pipeline_args(tmp_path)
+    output = tmp_path / "output"
+
+    async def fake_fetch_all(_specs):
+        return [node], []
+
+    monkeypatch.setattr(pipeline, "fetch_all", fake_fetch_all)
+    monkeypatch.setattr(pipeline, "precheck", lambda nodes, _filters: (nodes, []))
+
+    report = asyncio.run(pipeline.run_pipeline(args))
+
+    assert report["status"] == "audit_only_no_authorized_nodes"
+    assert report["stats"]["subscription_updated"] is False
+    assert (output / "clash.yaml").read_text(encoding="utf-8") == "previous-clash"
+    assert (output / "sub.base64").read_text(encoding="utf-8") == "previous-subscription"
+    candidates = json.loads((output / "candidates.json").read_text(encoding="utf-8"))
+    assert len(candidates) == 1
+    assert candidates[0]["server"] == "example.com"
+    assert "password" not in candidates[0]
+
+
+def test_online_authorized_nodes_filtered_to_zero_preserve_subscriptions(
+    tmp_path, monkeypatch
+):
+    import pytest
+    from vpnnode import pipeline
+
+    node = Node(
+        "ss", "authorized-node", "example.com", 8388,
+        {"password": "secret", "active_probe_authorized": True},
+    )
+    node.source = "authorized:test"
+    args = _pipeline_args(tmp_path)
+    output = tmp_path / "output"
+
+    async def fake_fetch_all(_specs):
+        return [node], []
+
+    monkeypatch.setattr(pipeline, "fetch_all", fake_fetch_all)
+    monkeypatch.setattr(pipeline, "precheck", lambda nodes, _filters: (nodes, []))
+    monkeypatch.setattr(
+        pipeline, "apply_quality",
+        lambda _nodes, _results, _filters: ([], [(node, "forced_quality_rejection")]),
+    )
+
+    with pytest.raises(pipeline.InsufficientNodes):
+        asyncio.run(pipeline.run_pipeline(args))
+
+    assert (output / "clash.yaml").read_text(encoding="utf-8") == "previous-clash"
+    assert (output / "sub.base64").read_text(encoding="utf-8") == "previous-subscription"
+
+
+def test_offline_empty_result_is_not_blocked_by_online_fail_closed_guard(
+    tmp_path, monkeypatch
+):
+    from vpnnode import pipeline
+
+    args = _pipeline_args(tmp_path, offline="offline-fixtures")
+    output = tmp_path / "output"
+    monkeypatch.setattr(pipeline, "offline_load", lambda _directory: [])
+    monkeypatch.setattr(pipeline, "precheck", lambda nodes, _filters: (nodes, []))
+    monkeypatch.setattr(pipeline, "apply_quality", lambda _nodes, _results, _filters: ([], []))
+
+    report = asyncio.run(pipeline.run_pipeline(args))
+
+    assert report["mode"] == "offline"
+    assert report["stats"]["final"] == 0
+    assert (output / "clash.yaml").exists()
+    assert (output / "sub.base64").read_text(encoding="utf-8") == ""
