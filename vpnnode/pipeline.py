@@ -292,7 +292,12 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
                 "samples": int(filters.get("alive_samples", 3)),
             }
         else:
-            report["stats"]["alive"] = {"skipped": True}
+            # Fail closed: an empty result means the core did not validate any node.
+            # Never treat a failed/empty validation run as a successful skipped stage.
+            raise InsufficientNodes(
+                "mihomo 未返回任何有效测试结果，拒绝发布未经验证的节点；"
+                "请检查内核启动日志、批次配置和网络状态。"
+            )
     else:
         report["stats"]["alive"] = {"skipped": "no mihomo"}
     mark("alive")
