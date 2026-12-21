@@ -4,7 +4,7 @@ import logging
 
 from vpnnode.fetch import fetch_text
 from vpnnode.models import Node
-from vpnnode.sources.common import extract_by_regex, parse_any_text, unescape_html
+from vpnnode.sources.common import extract_by_regex, parse_any_text, safe_url_for_log, unescape_html
 
 log = logging.getLogger(__name__)
 
@@ -17,7 +17,7 @@ async def fetch_source(spec: dict) -> list[Node]:
     try:
         text = await fetch_text(url, headers=spec.get("headers"), timeout=float(spec.get("timeout", 20)))
     except Exception as exc:
-        log.warning("webpage source failed: %s (%s)", url, exc)
+        log.warning("webpage source failed: %s (%s)", safe_url_for_log(url), type(exc).__name__)
         return []
 
     if spec.get("regex"):
