@@ -27,7 +27,10 @@ exit_probe_concurrency: 30
 
 dnsbl_zones:
   - zen.spamhaus.org
-reputation_enabled: true\n\n# 仅当 pinned.yaml 中的节点确属你拥有或明确获准测试时才设为 true。默认拒绝主动探测。\npinned_active_probe_authorized: false
+reputation_enabled: true
+
+# 仅当 pinned.yaml 中的节点确属你拥有或明确获准测试时才设为 true。默认拒绝主动探测。
+pinned_active_probe_authorized: false
 
 # 出口 IP 情报与分级标签：只对通过 alive 的节点查询，量级受最终数量约束。
 # 入口 IP 已由上面的 reputation 查过一次，这里针对真实出口再查，覆盖 CDN 中转。
