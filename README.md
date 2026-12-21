@@ -124,3 +124,8 @@ https://gcore.jsdelivr.net/gh/Berlinye555/vpn-node-crawler@main/output/sub.base6
 ### 可选：私密订阅（Cloudflare Worker，当前未启用）
 
 `worker/` 目录提供 KV 存储 + 带密钥 URL 的私有方案，部署说明见 [worker/wrangler.toml](worker/wrangler.toml) 注释。注意 `workers.dev` 在国内不稳定，通常需要绑定自定义域名才可靠。
+
+
+### 主动探测授权
+
+在线采集到的公开节点默认只做静态检查和公开情报匹配，不会被主动连接。只有确实拥有节点或取得明确测试授权时，才在对应 `config/sources.yaml` 来源项添加 `active_probe_authorized: true`。未授权节点会进入 `output/candidates.json`，不会进入推荐订阅。详见 [V2.0 重构说明](docs/V2.0-refactor.md)。
