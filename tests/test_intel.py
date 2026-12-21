@@ -131,3 +131,28 @@ def test_ipv6_dnsbl_is_unverified_without_an_ipv6_lookup():
 
     assert hits == []
     assert checked is False
+
+
+
+def test_ipv6_intel_remains_unknown_when_dnsbl_is_not_covered(monkeypatch):
+    def fake_query(ips):
+        return {
+            ip: {
+                "status": "success",
+                "query": ip,
+                "countryCode": "US",
+                "as": "AS15169 Google LLC",
+                "hosting": False,
+                "proxy": False,
+                "mobile": False,
+            }
+            for ip in ips
+        }
+
+    monkeypatch.setattr(intel_mod, "_query_ip_api", fake_query)
+    node = _node(exit_ip="2001:4860:4860::8888")
+
+    asyncio.run(apply_intel([node], {"intel_dnsbl_zones": ["zen.spamhaus.org"]}))
+
+    assert node.params["intel_status"] == "unknown"
+    assert node.params["safety"] == "unknown"
