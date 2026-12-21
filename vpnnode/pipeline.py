@@ -214,6 +214,14 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     else:
         specs = (load_yaml(config_dir / "sources.yaml", {}) or {}).get("sources", [])
         nodes, failed = await fetch_all(specs)
+        pinned_path = config_dir / "pinned.yaml"
+        if pinned_path.exists():
+            pinned_nodes = parse_any_text(pinned_path.read_text(encoding="utf-8"))
+            for node in pinned_nodes:
+                node.source = "pinned:local"
+                node.params["pinned"] = True
+            nodes = pinned_nodes + nodes
+            log.info("pinned %d nodes from %s", len(pinned_nodes), pinned_path)
         report["failed_sources"] = failed
         report["stats"]["fetched"] = {
             "total": len(nodes),

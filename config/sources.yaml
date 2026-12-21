@@ -19,6 +19,10 @@ sources:
       - https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt
       # 已移除 Hidashimora/free-vpn-anti-rkn：项目 2026-11-09 后停更，540 个节点
       # 实测存活 0，只会拖慢 probe（+15s）。若其恢复更新可重新评估。
+      # 2026-12-21 新增：上游自带端到端验证，抗封锁协议占比高
+      - https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxies.txt
+      - https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt
+      - https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt
 
   # 第三方聚合订阅（Clash 格式），五层过滤会再筛一遍
   - type: subscription

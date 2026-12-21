@@ -4,7 +4,7 @@ from collections import Counter
 
 from vpnnode.models import Node
 
-SOURCE_PRIORITY = {"github": 0, "subscription": 1, "webpage": 2, "telegram": 3, "offline": 9}
+SOURCE_PRIORITY = {"pinned": -1, "github": 0, "subscription": 1, "webpage": 2, "telegram": 3, "offline": 9}
 
 
 def _kind(node: Node) -> str:

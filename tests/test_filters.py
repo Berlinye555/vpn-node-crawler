@@ -209,3 +209,50 @@ def test_quality_sorts_by_handshake():
     }
     kept, _ = apply_quality(nodes, results, CFG)
     assert [n.server for n in kept] == ["8.8.8.2", "8.8.8.1"]
+
+
+def test_quality_prefers_alive_latency_over_handshake():
+    nodes = [mk(server="9.9.9.1"), mk(server="9.9.9.2")]
+    nodes[0].params["latency_ms"] = 50
+    nodes[1].params["latency_ms"] = 500
+    results = {
+        nodes[0].fingerprint: pr(handshake_ms=900),
+        nodes[1].fingerprint: pr(handshake_ms=100),
+    }
+    kept, _ = apply_quality(nodes, results, CFG)
+    assert [n.server for n in kept] == ["9.9.9.1", "9.9.9.2"]
+
+
+def test_quality_reserves_quota_for_resistant_protocols():
+    cfg = {**CFG, "max_nodes_total": 3, "max_nodes_per_group": 100, "resistant_quota": 2}
+    plain = [mk("ss", server=f"10.0.0.{i}") for i in range(1, 4)]
+    resistant = [mk("vless", server="10.0.1.1"), mk("hysteria2", server="10.0.1.2")]
+    for i, node in enumerate(plain):
+        node.params["latency_ms"] = 50 + i
+    resistant[0].params["latency_ms"] = 800
+    resistant[1].params["latency_ms"] = 900
+    nodes = plain + resistant
+    results = {
+        n.fingerprint: pr(handshake_ms=50 if n.protocol == "ss" else 800)
+        for n in nodes
+    }
+    results[resistant[1].fingerprint] = pr(handshake_ms=None)
+    kept, _ = apply_quality(nodes, results, cfg)
+    kept_protocols = [n.protocol for n in kept]
+    assert len(kept) == 3
+    assert kept_protocols.count("ss") == 1
+    assert kept_protocols.count("vless") == 1
+    assert kept_protocols.count("hysteria2") == 1
+
+
+def test_quality_keeps_pinned_nodes_over_total_limit():
+    cfg = {**CFG, "max_nodes_total": 2, "max_nodes_per_group": 100}
+    nodes = [mk("ss", server=f"11.0.0.{i}") for i in range(1, 4)]
+    for i, node in enumerate(nodes):
+        node.params["latency_ms"] = 10 + i
+    nodes[2].params["pinned"] = True
+    nodes[2].params["latency_ms"] = 999
+    results = {n.fingerprint: pr(handshake_ms=100) for n in nodes}
+    kept, _ = apply_quality(nodes, results, cfg)
+    assert len(kept) == 2
+    assert "11.0.0.3" in [n.server for n in kept]
