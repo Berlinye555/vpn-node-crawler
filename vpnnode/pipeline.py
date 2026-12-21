@@ -138,6 +138,11 @@ def _source_stats(report: dict) -> dict:
     }
 
 
+def _has_no_authorized_nodes_after_reputation(report: dict) -> bool:
+    authorization = report.get("stats", {}).get("authorization", {})
+    return authorization.get("authorized_for_active_probe", 0) == 0
+
+
 def assign_display_names(nodes: list[Node]) -> None:
     """统一命名：{国旗} {地区} {序号}，序号按探测延迟升序（quality 已排序）。"""
     counters: dict[str, int] = {}
@@ -401,10 +406,7 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     report["rejected_samples"] = _sample_rejections(all_rejected)
 
     min_nodes = int(getattr(args, "min_nodes", 0) or 0)
-    if (not args.offline
-            and report.get("stats", {}).get("authorization", {}).get(
-                "authorized_before_reputation", 0
-            ) == 0):
+    if not args.offline and _has_no_authorized_nodes_after_reputation(report):
         # Static-only audit runs must never replace the last known-good subscription,
         # even if a caller deliberately sets --min-nodes 0.
         report["status"] = "audit_only_no_authorized_nodes"
