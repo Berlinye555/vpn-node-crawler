@@ -137,9 +137,13 @@ async def apply_reputation(nodes: list[Node], cfg: dict | None = None) -> tuple[
             rejected.append((node, "dnsbl_hit"))
             continue
         primary = info.get(ips[0]) or {}
+        node.params["entry_ip"] = ips[0]
         if primary:
+            node.params["entry_intel"] = primary
             node.params["country"] = primary.get("countryCode") or primary.get("country") or ""
             node.params["hosting"] = bool(primary.get("hosting"))
+            node.params["proxy"] = bool(primary.get("proxy"))
+            node.params["mobile"] = bool(primary.get("mobile"))
             node.params["asn"] = primary.get("as") or ""
         kept.append(node)
 
