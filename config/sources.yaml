@@ -1,4 +1,4 @@
-# 数据源清单。新增源只需改这里，不用改代码。
+# 数据源清单。新增源只需改这里，不用改代码。\n# 默认所有来源仅做静态解析/公开情报匹配；只有你拥有或明确获准测试的来源，\n# 才能在对应 source 项下显式添加 active_probe_authorized: true。
 sources:
   # raw 源：GitHub Actions 中可达。本地调试若 raw 不可达，可临时把地址换成
   # https://fastly.jsdelivr.net/gh/{owner}/{repo}@{branch}/{path}（勿长期启用，会重复抓取）
