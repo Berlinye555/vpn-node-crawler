@@ -73,3 +73,22 @@ def extract_by_regex(text: str, pattern: str) -> str:
 
 def quote_path(path: str) -> str:
     return urllib.parse.quote(path, safe="/?=&:;@,+-_.")
+
+
+def safe_url_for_log(url: str) -> str:
+    """Return an origin-only URL suitable for public logs/reports; drop userinfo and path tokens."""
+    try:
+        parsed = urllib.parse.urlsplit(str(url))
+        host = parsed.hostname or ""
+        if not parsed.scheme or not host:
+            return "<invalid-url>"
+        if ":" in host and not host.startswith("["):
+            host = f"[{host}]"
+        try:
+            port = parsed.port
+        except ValueError:
+            port = None
+        authority = f"{host}:{port}" if port else host
+        return f"{parsed.scheme}://{authority}"
+    except (TypeError, ValueError):
+        return "<invalid-url>"
