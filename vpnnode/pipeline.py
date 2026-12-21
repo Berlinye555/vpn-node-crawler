@@ -401,26 +401,28 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     report["rejected_samples"] = _sample_rejections(all_rejected)
 
     min_nodes = int(getattr(args, "min_nodes", 0) or 0)
-    if len(kept) < min_nodes:
-        # Keep static-audit diagnostics while leaving the last good subscription untouched.
+    if (not args.offline
+            and report.get("stats", {}).get("authorization", {}).get(
+                "authorized_before_reputation", 0
+            ) == 0):
+        # Static-only audit runs must never replace the last known-good subscription,
+        # even if a caller deliberately sets --min-nodes 0.
+        report["status"] = "audit_only_no_authorized_nodes"
+        report["stats"]["subscription_updated"] = False
         (output_dir / "report.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        if (not args.offline
-                and report.get("stats", {}).get("authorization", {}).get(
-                    "authorized_before_reputation", 0
-                ) == 0):
-            report["status"] = "audit_only_no_authorized_nodes"
-            report["stats"]["subscription_updated"] = False
-            (output_dir / "report.json").write_text(
-                json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
-            )
-            log.warning(
-                "no explicitly authorized sources; static candidates saved, "
-                "previous subscription files left untouched"
-            )
-            print(json.dumps(report["stats"], ensure_ascii=False, indent=2))
-            return report
+        log.warning(
+            "no explicitly authorized sources; static candidates saved, "
+            "previous subscription files left untouched"
+        )
+        print(json.dumps(report["stats"], ensure_ascii=False, indent=2))
+        return report
+
+    if len(kept) < min_nodes:
+        (output_dir / "report.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         raise InsufficientNodes(f"final node count {len(kept)} < min_nodes {min_nodes}")
 
     (output_dir / "clash.yaml").write_text(render_clash(kept, filters), encoding="utf-8")
