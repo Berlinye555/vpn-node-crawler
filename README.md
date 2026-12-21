@@ -2,7 +2,7 @@
 
 每天从公开渠道抓取节点，经**五层过滤**（静态安全检查 → IP 信誉与风险分级 → mihomo 真实请求 → 质量限额）后，输出 Clash/Mihomo YAML 与 Base64 订阅。
 
-设计文档见 [docs/2026-11-18-vpn-node-crawler-design.md](docs/2026-11-18-vpn-node-crawler-design.md)。\n\nV2.0 精简重构说明见 [docs/V2.0-refactor.md](docs/V2.0-refactor.md)：重点修复验证失败时的放行、未知情报误标安全、IP 类型误判，并复用入口/出口相同 IP 的情报查询。
+设计文档见 [docs/2026-11-18-vpn-node-crawler-design.md](docs/2026-11-18-vpn-node-crawler-design.md)。\n\nV2.0 精简重构说明见 [docs/V2.0-refactor.md](docs/V2.0-refactor.md)。新增的 `output/node_history.json` 记录节点连续发布天数与延迟趋势；探测阶段减少重复 TCP/TLS/WS 握手。：重点修复验证失败时的放行、未知情报误标安全、IP 类型误判，并复用入口/出口相同 IP 的情报查询。
 
 ## 能力边界
 
