@@ -258,7 +258,7 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
             "probed": len(results),
             "failed": sum(1 for r in results.values() if not r.ok),
             "bad_cert": sum(1 for r in results.values() if r.tls_ok is False),
-            "ws_dead": sum(1 for r in results.values() if r.ws_ok is False),
+            "ws_dead": 0,  # deprecated: WS end-to-end validation is handled by Mihomo\n            "ws_validation": "mihomo_alive",
         }
 
     mark("probe")
@@ -372,7 +372,7 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
         "generated_at": report["generated_at"],
         "fetched": report["stats"]["fetched"].get("total", 0),
         "precheck": report["stats"]["precheck"].get("kept", 0),
-        "ws_dead": report["stats"]["probe"].get("ws_dead", 0),
+        "probe_failed": report["stats"]["probe"].get("failed", 0),
         "alive_reliable": report["stats"]["alive"].get("reliable", 0),
         "alive_dead": report["stats"]["alive"].get("dead", 0),
         "final": len(kept),
