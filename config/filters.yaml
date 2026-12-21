@@ -11,7 +11,7 @@ max_nodes_per_group: 30
 # 抗封锁协议（TLS / REALITY / hysteria2 / trojan）保底名额，避免被低延迟明文 SS 挤掉
 resistant_quota: 120
 
-# 真实连通测试（需 mihomo 内核）：每个节点采样次数与成功率阈值
+# 真实连通测试（需 mihomo 内核）：每个节点采样次数与成功率阈值；单次成功不代表长期稳定
 alive_samples: 2
 alive_min_success_rate: 1.0
 alive_timeout_ms: 4000
