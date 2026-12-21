@@ -22,5 +22,5 @@ async def fetch_source(spec: dict) -> list[Node]:
     nodes = parse_any_text(text)
     for node in nodes:
         node.source = f"subscription:{url}"
-    log.info("subscription %s -> %d nodes", url, len(nodes))
+    log.info("subscription %s -> %d nodes", safe_url_for_log(url), len(nodes))
     return nodes
