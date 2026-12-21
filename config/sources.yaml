@@ -23,6 +23,10 @@ sources:
       - https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxies.txt
       - https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt
       - https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt
+      # 2026-12-21 新增：持续更新且预检产出/抗封锁占比高的源
+      - https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt
+      - https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base64_Sub.txt
+      - https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt
 
   # 第三方聚合订阅（Clash 格式），五层过滤会再筛一遍
   - type: subscription

@@ -6,10 +6,10 @@ probe_timeout_s: 3
 tcp_fail_threshold: 2
 max_handshake_ms: 3000
 
-max_nodes_total: 300
-max_nodes_per_group: 30
+max_nodes_total: 600
+max_nodes_per_group: 60
 # 抗封锁协议（TLS / REALITY / hysteria2 / trojan）保底名额，避免被低延迟明文 SS 挤掉
-resistant_quota: 120
+resistant_quota: 240
 
 # 真实连通测试（需 mihomo 内核）：每个节点采样次数与成功率阈值
 alive_samples: 1

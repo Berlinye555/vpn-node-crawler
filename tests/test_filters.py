@@ -256,3 +256,14 @@ def test_quality_keeps_pinned_nodes_over_total_limit():
     kept, _ = apply_quality(nodes, results, cfg)
     assert len(kept) == 2
     assert "11.0.0.3" in [n.server for n in kept]
+
+
+def test_quality_uses_exit_loc_when_country_missing():
+    cfg = {**CFG, "max_nodes_total": 100, "max_nodes_per_group": 1}
+    nodes = [mk("ss", server=f"12.0.0.{i}") for i in range(1, 4)]
+    for node in nodes:
+        node.params["exit_loc"] = "US"
+    results = {n.fingerprint: pr(handshake_ms=100) for n in nodes}
+    kept, rejected = apply_quality(nodes, results, cfg)
+    assert len(kept) == 1
+    assert reasons(rejected).count("over_group_limit") == 2

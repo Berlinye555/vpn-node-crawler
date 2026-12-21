@@ -68,7 +68,8 @@ def apply_quality(
         node = pair[0]
         if not force and len(kept_pairs) >= total_limit:
             return "over_total_limit"
-        country = str(node.params.get("country") or "")
+        # reputation 的 ip-api 可能查不到国家；用 exit_probe 的出口国家兜底
+        country = str(node.params.get("country") or node.params.get("exit_loc") or "").upper()
         if country and not force and group_count.get(country, 0) >= per_group:
             return "over_group_limit"
         if country:
