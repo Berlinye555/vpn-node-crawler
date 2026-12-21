@@ -38,17 +38,17 @@ jobs:
       # 内核缺失时必须让任务失败：跳过真实测试会发布一批从未验证过的节点
       - name: Install mihomo core
         run: |
-          URL=$(curl -fsSL --retry 3 --retry-delay 2 --max-time 60 \
-            https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
-            | jq -r '.assets[] | select(.name | test("mihomo-linux-amd64-v[0-9].*\\.gz$")) | .browser_download_url' \
-            | head -1)
-          if [ -z "$URL" ] || [ "$URL" = "null" ]; then
-            echo "::error::无法解析 mihomo 下载地址"
+          TAG=$(curl -fsSL -o /dev/null -w '%{url_effective}' --retry 3 --retry-delay 2 --max-time 60 \
+            https://github.com/MetaCubeX/mihomo/releases/latest | sed 's#.*/tag/##')
+          if [ -z "$TAG" ] || [[ "$TAG" != v* ]]; then
+            echo "::error::无法解析 mihomo 版本: $TAG"
             exit 1
           fi
+          URL="https://github.com/MetaCubeX/mihomo/releases/download/${TAG}/mihomo-linux-amd64-${TAG}.gz"
           echo "downloading: $URL"
           curl -fsSL --retry 3 --retry-delay 2 --max-time 120 -o mihomo.gz "$URL" \
-            || curl -fsSL --retry 3 --retry-delay 2 --max-time 120 -o mihomo.gz "https://gh-proxy.com/$URL"
+            || curl -fsSL --retry 3 --retry-delay 2 --max-time 120 -o mihomo.gz "https://gh-proxy.com/$URL" \
+            || curl -fsSL --retry 3 --retry-delay 2 --max-time 120 -o mihomo.gz "https://ghfast.top/$URL"
           gunzip -f mihomo.gz && chmod +x mihomo && ./mihomo -v
 
       - name: Run crawler
