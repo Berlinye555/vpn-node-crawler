@@ -119,3 +119,15 @@ def test_apply_intel_reads_ipapi_proxy_flag(monkeypatch):
     assert node.params["tags"] == ["🟡", "⚡"]
     assert stats["queried"] == 1
     assert stats["resolved"] == 1
+
+
+
+def test_ipv6_dnsbl_is_unverified_without_an_ipv6_lookup():
+    from vpnnode.filters.reputation import _dnsbl_zones_hit
+
+    hits, checked = _dnsbl_zones_hit(
+        "2001:4860:4860::8888", ["zen.spamhaus.org"]
+    )
+
+    assert hits == []
+    assert checked is False
