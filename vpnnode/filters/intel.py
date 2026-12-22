@@ -16,7 +16,7 @@ CDN_KEYWORDS = (
     "stackpath", "imperva", "incapsula", "quantil", "cachefly", "edgecast", "azurefd",
 )
 
-SAFETY_TAGS = {"safe": "🟢", "suspicious": "🟡", "unsafe": "🔴"}
+SAFETY_TAGS = {"safe": "🟢", "suspicious": "🟡", "unsafe": "🔴", "unknown": "❔"}
 LATENCY_TAGS = {"fast": "⚡", "slow": "🐢"}
 IP_TAGS = {"residential": "🏠", "cdn": "☁️"}
 
@@ -31,7 +31,9 @@ def classify_ip(info: dict) -> str:
         return "mobile"
     if info.get("hosting"):
         return "datacenter"
-    if info.get("country") or info.get("countryCode") or asn:
+    # Country/ASN presence only identifies geography/network ownership, not
+    # residential access. Do not infer residential from missing hosting flags.
+    if info.get("residential") is True:
         return "residential"
     return "unknown"
 
@@ -40,8 +42,10 @@ def safety_level(node: Node) -> str:
     p = node.params
     if p.get("self_signed") or p.get("allow_insecure"):
         return "unsafe"
-    if p.get("proxy") or p.get("hosting"):
+    if p.get("proxy") or p.get("hosting") or p.get("dnsbl_hit"):
         return "suspicious"
+    if p.get("intel_status") != "verified":
+        return "unknown"
     return "safe"
 
 
@@ -82,10 +86,12 @@ def apply_tags(node: Node) -> list[str]:
     return tags[:2]
 
 
-async def _dnsbl_lookup(ips: list[str], zones: list[str]) -> tuple[set[str], dict[str, int]]:
-    """返回 (命中任一列表的 IP 集合, 各列表命中次数)。后者用于识别误伤严重的列表。"""
+async def _dnsbl_lookup(
+    ips: list[str], zones: list[str]
+) -> tuple[set[str], dict[str, int], set[str]]:
+    """返回命中 IP、各 zone 命中数，以及至少完成一次查询的 IP。"""
     if not ips or not zones:
-        return set(), {}
+        return set(), {}, set()
     loop = asyncio.get_running_loop()
     executor = ThreadPoolExecutor(max_workers=32)
     try:
@@ -96,12 +102,15 @@ async def _dnsbl_lookup(ips: list[str], zones: list[str]) -> tuple[set[str], dic
         executor.shutdown(wait=False)
 
     hit_ips: set[str] = set()
+    checked_ips: set[str] = set()
     by_zone: Counter = Counter()
-    for ip, (zones_hit, _) in zip(ips, checks):
+    for ip, (zones_hit, checked) in zip(ips, checks):
+        if checked:
+            checked_ips.add(ip)
         if zones_hit:
             hit_ips.add(ip)
             by_zone.update(zones_hit)
-    return hit_ips, dict(by_zone)
+    return hit_ips, dict(by_zone), checked_ips
 
 
 async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
@@ -113,13 +122,19 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
     fast_ms = int(cfg.get("latency_fast_ms", 300))
     slow_ms = int(cfg.get("latency_slow_ms", 800))
 
+    # Reuse entry-IP intelligence when the real exit is the same IP.
+    # A CDN/tunnel with a different exit IP still receives a fresh lookup.
+    info: dict[str, dict] = {}
     query_ips: list[str] = []
     for node in nodes:
         ip = node.params.get("exit_ip") or ""
-        if ip and ip not in query_ips:
+        if not ip:
+            continue
+        if ip == node.params.get("entry_ip") and node.params.get("entry_intel"):
+            info[ip] = node.params["entry_intel"]
+        elif ip not in query_ips:
             query_ips.append(ip)
 
-    info: dict[str, dict] = {}
     batch_size = int(cfg.get("intel_batch_size", 100))
     for start in range(0, len(query_ips), batch_size):
         chunk = query_ips[start:start + batch_size]
@@ -127,7 +142,13 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
         if start + batch_size < len(query_ips):
             await asyncio.sleep(1.5)
 
-    hits, by_zone = await _dnsbl_lookup(query_ips, list(cfg.get("intel_dnsbl_zones") or []))
+    dnsbl_ips = list(dict.fromkeys(
+        (node.params.get("exit_ip") or "") for node in nodes
+        if node.params.get("exit_ip")
+    ))
+    hits, by_zone, checked_ips = await _dnsbl_lookup(
+        dnsbl_ips, list(cfg.get("intel_dnsbl_zones") or [])
+    )
 
     for node in nodes:
         ip = node.params.get("exit_ip") or ""
@@ -140,6 +161,11 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
             node.params["hosting"] = bool(row.get("hosting"))
         if ip and ip in hits:
             node.params["dnsbl_hit"] = True
+        # "safe" requires both a successful IP-intel response and a completed
+        # DNSBL lookup. Query failures remain unknown, never clean by default.
+        node.params["intel_status"] = (
+            "verified" if row and ip in checked_ips else "unknown"
+        )
         node.params["ip_type"] = classify_ip(row)
         node.params["safety"] = safety_level(node)
         node.params["latency_level"] = latency_level(node.params.get("latency_ms"), fast_ms, slow_ms)
@@ -148,6 +174,7 @@ async def apply_intel(nodes: list[Node], cfg: dict | None = None) -> dict:
 
     stats = {
         "queried": len(query_ips),
+        "reused_entry_intel": sum(1 for node in nodes if node.params.get("exit_ip") == node.params.get("entry_ip") and node.params.get("entry_intel")),
         "resolved": len(info),
         "dnsbl_hits": len(hits),
         "dnsbl_by_zone": by_zone,

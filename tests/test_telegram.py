@@ -125,4 +125,6 @@ def test_diagnostics_distinguish_attachment_and_links(monkeypatch):
     message = str(exc.value)
     assert '"documents": 1' in message
     assert "sub.example.com" in message
-    assert '"text_sample"' in message
+    # Public failure diagnostics must not copy message text that may contain node credentials.
+    assert '"text_sample"' not in message
+    assert "see https://sub.example.com/s" not in message

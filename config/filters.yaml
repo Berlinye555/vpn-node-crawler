@@ -11,8 +11,8 @@ max_nodes_per_group: 60
 # 抗封锁协议（TLS / REALITY / hysteria2 / trojan）保底名额，避免被低延迟明文 SS 挤掉
 resistant_quota: 240
 
-# 真实连通测试（需 mihomo 内核）：每个节点采样次数与成功率阈值
-alive_samples: 1
+# 真实连通测试（需 mihomo 内核）：每个节点采样次数与成功率阈值；单次成功不代表长期稳定
+alive_samples: 2
 alive_min_success_rate: 1.0
 alive_timeout_ms: 4000
 alive_concurrency: 120
@@ -28,6 +28,9 @@ exit_probe_concurrency: 30
 dnsbl_zones:
   - zen.spamhaus.org
 reputation_enabled: true
+
+# 仅当 pinned.yaml 中的节点确属你拥有或明确获准测试时才设为 true。默认拒绝主动探测。
+pinned_active_probe_authorized: false
 
 # 出口 IP 情报与分级标签：只对通过 alive 的节点查询，量级受最终数量约束。
 # 入口 IP 已由上面的 reputation 查过一次，这里针对真实出口再查，覆盖 CDN 中转。

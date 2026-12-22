@@ -22,12 +22,12 @@ from vpnnode.filters.precheck import precheck
 from vpnnode.filters.probe import ProbeResult, probe_nodes
 from vpnnode.filters.quality import apply_quality
 from vpnnode.filters.reputation import apply_reputation
-from vpnnode.history import append_history, render_markdown
+from vpnnode.history import append_history, render_markdown, update_node_history
 from vpnnode.models import Node
 from vpnnode.renderers.base64_sub import render_base64
 from vpnnode.renderers.clash import country_label, is_resistant, is_trusted_source, render_clash
 from vpnnode.sources import github, subscription, telegram, webpage
-from vpnnode.sources.common import parse_any_text
+from vpnnode.sources.common import parse_any_text, safe_url_for_log
 
 log = logging.getLogger(__name__)
 
@@ -87,17 +87,27 @@ async def fetch_all(specs: list[dict]) -> tuple[list[Node], list[dict]]:
         if fetcher is None:
             return spec, [], f"unknown source type: {spec.get('type')}"
         try:
-            return spec, await fetcher(spec), ""
+            batch = await fetcher(spec)
+            if spec.get("active_probe_authorized") is True:
+                for node in batch:
+                    node.params["active_probe_authorized"] = True
+            return spec, batch, ""
         except Exception as exc:
-            log.error("source error %s: %s", spec, exc)
-            return spec, [], str(exc)
+            log.error(
+                "source error type=%s source=%s",
+                type(exc).__name__, _safe_source_spec(spec),
+            )
+            return spec, [], type(exc).__name__
 
     results = await asyncio.gather(*(one(spec) for spec in specs))
     nodes: list[Node] = []
     failed: list[dict] = []
     for spec, batch, error in results:
         if error or not batch:
-            failed.append({"spec": spec, "error": error or "empty result"})
+            failed.append({
+                "spec": _safe_source_spec(spec),
+                "error": error or "empty result",
+            })
             continue
         nodes.extend(batch)
     return nodes, failed
@@ -112,7 +122,7 @@ def _sample_rejections(rejected: list[tuple[Node, str]], limit: int = 200) -> li
             "server": node.server,
             "port": node.port,
             "reason": reason,
-            "source": node.source,
+            "source": _short_source(node.source),
         })
     return samples
 
@@ -122,7 +132,29 @@ def _reason_counts(rejected: list[tuple[Node, str]]) -> dict:
 
 
 def _short_source(source: str) -> str:
-    return source.split(":", 1)[-1][:90] if ":" in source else source
+    kind, separator, value = source.partition(":")
+    if separator and value.startswith(("http://", "https://")):
+        return f"{kind}:{safe_url_for_log(value)}"
+    return source[:90]
+
+
+def _safe_source_spec(spec: dict) -> dict:
+    """Public report metadata: never serialize source headers, credentials, paths or tokens."""
+    safe = {"type": str(spec.get("type") or "unknown")}
+    if spec.get("url"):
+        safe["url"] = safe_url_for_log(spec["url"])
+    if spec.get("urls"):
+        safe["urls"] = [safe_url_for_log(url) for url in spec["urls"]]
+    if spec.get("channel"):
+        safe["channel"] = str(spec["channel"])[:80]
+    if spec.get("channels"):
+        channels = spec["channels"]
+        if isinstance(channels, str):
+            channels = [channels]
+        safe["channels"] = [str(channel).lstrip("@")[:80] for channel in channels]
+    if spec.get("active_probe_authorized") is True:
+        safe["active_probe_authorized"] = True
+    return safe
 
 
 def _source_stats(report: dict) -> dict:
@@ -132,6 +164,15 @@ def _source_stats(report: dict) -> dict:
         name: {"fetched": fetched.get(name, 0), "final": final.get(name, 0)}
         for name in set(fetched) | set(final)
     }
+
+
+def _has_no_authorized_nodes_after_reputation(report: dict) -> bool:
+    authorization = report.get("stats", {}).get("authorization", {})
+    return authorization.get("authorized_for_active_probe", 0) == 0
+
+
+def _is_empty_online_result(offline: bool, final_count: int) -> bool:
+    return not offline and final_count == 0
 
 
 def assign_display_names(nodes: list[Node]) -> None:
@@ -144,12 +185,29 @@ def assign_display_names(nodes: list[Node]) -> None:
         node.name = f"{label} {counters[label]:02d}{suffix}"
 
 
+def export_candidates(nodes: list[Node]) -> list[dict]:
+    """Static-only candidates: intentionally omit UUIDs, passwords and raw configs."""
+    return [
+        {
+            "fingerprint": node.fingerprint,
+            "name": node.name,
+            "protocol": node.protocol,
+            "server": node.server,
+            "port": node.port,
+            "source": _short_source(node.source),
+            "active_probe": "not_authorized",
+        }
+        for node in nodes
+    ]
+
+
 def export_nodes(nodes: list[Node]) -> list[dict]:
     """单节点明细，给自检和后续分析用；clash/base64 订阅只放渲染后的配置。"""
     rows = []
     for node in nodes:
         p = node.params
         rows.append({
+            "fingerprint": node.fingerprint,
             "name": node.name,
             "protocol": node.protocol,
             "server": node.server,
@@ -170,6 +228,8 @@ def export_nodes(nodes: list[Node]) -> list[dict]:
             "latency_level": p.get("latency_level", ""),
             "safety": p.get("safety", ""),
             "ip_score": p.get("ip_score", 0),
+            "ip_risk_reference_score": p.get("ip_score", 0),
+            "intel_status": p.get("intel_status", "unknown"),
             "tags": p.get("tags", []),
         })
     return rows
@@ -220,6 +280,8 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
             for node in pinned_nodes:
                 node.source = "pinned:local"
                 node.params["pinned"] = True
+                if filters.get("pinned_active_probe_authorized") is True:
+                    node.params["active_probe_authorized"] = True
             nodes = pinned_nodes + nodes
             log.info("pinned %d nodes from %s", len(pinned_nodes), pinned_path)
         report["failed_sources"] = failed
@@ -245,6 +307,35 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     report["stats"]["precheck"] = {"kept": len(nodes), "rejected": len(rejected),
                                    "reasons": _reason_counts(rejected)}
     mark("precheck")
+    authorized_before_reputation = sum(
+        1 for node in nodes if node.params.get("active_probe_authorized") is True
+    )
+
+    if args.no_reputation:
+        report["stats"]["reputation"] = {"skipped": True}
+    else:
+        nodes, rep_rejected, rep_stats = await apply_reputation(nodes, filters)
+        all_rejected.extend(rep_rejected)
+        report["stats"]["reputation"] = rep_stats
+    mark("reputation")
+
+    if not args.offline:
+        static_candidates = [node for node in nodes
+                             if node.params.get("active_probe_authorized") is not True]
+        authorized_nodes = [node for node in nodes
+                            if node.params.get("active_probe_authorized") is True]
+        report["stats"]["authorization"] = {
+            "authorized_before_reputation": authorized_before_reputation,
+            "authorized_for_active_probe": len(authorized_nodes),
+            "static_only": len(static_candidates),
+            "policy": "explicit_opt_in_only",
+        }
+        all_rejected.extend((node, "active_probe_unauthorized") for node in static_candidates)
+        (output_dir / "candidates.json").write_text(
+            json.dumps(export_candidates(static_candidates), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        nodes = authorized_nodes
 
     if args.no_probe:
         results = {node.fingerprint: ProbeResult(ok=True, handshake_ms=0) for node in nodes}
@@ -255,21 +346,14 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
             "probed": len(results),
             "failed": sum(1 for r in results.values() if not r.ok),
             "bad_cert": sum(1 for r in results.values() if r.tls_ok is False),
-            "ws_dead": sum(1 for r in results.values() if r.ws_ok is False),
+            "ws_dead": 0,
+            "ws_validation": "mihomo_alive",
         }
 
     mark("probe")
 
-    if args.no_reputation:
-        report["stats"]["reputation"] = {"skipped": True}
-    else:
-        nodes, rep_rejected, rep_stats = await apply_reputation(nodes, filters)
-        all_rejected.extend(rep_rejected)
-        report["stats"]["reputation"] = rep_stats
-    mark("reputation")
-
     alive_results: dict = {}
-    if mihomo_path:
+    if mihomo_path and nodes:
         alive_input = len(nodes)
         alive_results = await check_alive(nodes, mihomo_path, filters)
         if alive_results:
@@ -292,7 +376,14 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
                 "samples": int(filters.get("alive_samples", 3)),
             }
         else:
-            report["stats"]["alive"] = {"skipped": True}
+            # Fail closed: an empty result means the core did not validate any node.
+            # Never treat a failed/empty validation run as a successful skipped stage.
+            raise InsufficientNodes(
+                "mihomo 未返回任何有效测试结果，拒绝发布未经验证的节点；"
+                "请检查内核启动日志、批次配置和网络状态。"
+            )
+    elif not nodes and not args.offline:
+        report["stats"]["alive"] = {"skipped": "no_authorized_nodes"}
     else:
         report["stats"]["alive"] = {"skipped": "no mihomo"}
     mark("alive")
@@ -347,7 +438,33 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     report["rejected_samples"] = _sample_rejections(all_rejected)
 
     min_nodes = int(getattr(args, "min_nodes", 0) or 0)
+    if not args.offline and _has_no_authorized_nodes_after_reputation(report):
+        # Static-only audit runs must never replace the last known-good subscription,
+        # even if a caller deliberately sets --min-nodes 0.
+        report["status"] = "audit_only_no_authorized_nodes"
+        report["stats"]["subscription_updated"] = False
+        (output_dir / "report.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        log.warning(
+            "no explicitly authorized sources; static candidates saved, "
+            "previous subscription files left untouched"
+        )
+        print(json.dumps(report["stats"], ensure_ascii=False, indent=2))
+        return report
+
+    if _is_empty_online_result(args.offline, len(kept)):
+        (output_dir / "report.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        raise InsufficientNodes(
+            "no nodes survived active probing and quality filters; previous subscription kept"
+        )
+
     if len(kept) < min_nodes:
+        (output_dir / "report.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
         raise InsufficientNodes(f"final node count {len(kept)} < min_nodes {min_nodes}")
 
     (output_dir / "clash.yaml").write_text(render_clash(kept, filters), encoding="utf-8")
@@ -364,7 +481,7 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
         "generated_at": report["generated_at"],
         "fetched": report["stats"]["fetched"].get("total", 0),
         "precheck": report["stats"]["precheck"].get("kept", 0),
-        "ws_dead": report["stats"]["probe"].get("ws_dead", 0),
+        "probe_failed": report["stats"]["probe"].get("failed", 0),
         "alive_reliable": report["stats"]["alive"].get("reliable", 0),
         "alive_dead": report["stats"]["alive"].get("dead", 0),
         "final": len(kept),
@@ -374,6 +491,12 @@ async def run_pipeline(args: argparse.Namespace) -> dict:
     }
     records = append_history(output_dir / "history.jsonl", record)
     (output_dir / "history.md").write_text(render_markdown(records), encoding="utf-8")
+    report["stats"]["node_history"] = update_node_history(
+        output_dir / "node_history.json", kept, record["date"]
+    )
+    (output_dir / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     if not getattr(args, "no_upload", False):
         uploaded = upload_outputs(output_dir)

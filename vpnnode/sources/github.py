@@ -7,7 +7,7 @@ import urllib.parse
 
 from vpnnode.fetch import fetch_text
 from vpnnode.models import Node
-from vpnnode.sources.common import parse_any_text
+from vpnnode.sources.common import parse_any_text, safe_url_for_log
 
 log = logging.getLogger(__name__)
 
@@ -32,12 +32,12 @@ async def fetch_source(spec: dict) -> list[Node]:
         try:
             text = await fetch_text(url, headers=_headers_for(url), timeout=timeout)
         except Exception as exc:
-            log.warning("github source failed: %s (%s)", url, exc)
+            log.warning("github source failed: %s (%s)", safe_url_for_log(url), type(exc).__name__)
             return []
         batch = parse_any_text(text)
         for node in batch:
             node.source = f"github:{url}"
-        log.info("github %s -> %d nodes", url, len(batch))
+        log.info("github %s -> %d nodes", safe_url_for_log(url), len(batch))
         return batch
 
     batches = await asyncio.gather(*(one(url) for url in urls))

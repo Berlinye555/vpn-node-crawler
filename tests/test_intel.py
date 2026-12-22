@@ -24,8 +24,8 @@ def test_classify_ip_datacenter():
     assert classify_ip({"as": "AS4134 CHINANET", "hosting": True}) == "datacenter"
 
 
-def test_classify_ip_residential():
-    assert classify_ip({"as": "AS4766 Korea Telecom", "hosting": False}) == "residential"
+def test_country_or_asn_does_not_prove_residential():
+    assert classify_ip({"as": "AS4766 Korea Telecom", "hosting": False}) == "unknown"
 
 
 def test_classify_ip_unknown():
@@ -33,7 +33,9 @@ def test_classify_ip_unknown():
 
 
 def test_safety_level():
-    assert safety_level(_node()) == "safe"
+    assert safety_level(_node()) == "unknown"
+    assert safety_level(_node(intel_status="verified")) == "safe"
+    assert safety_level(_node(intel_status="verified", dnsbl_hit=True)) == "suspicious"
     assert safety_level(_node(proxy=True)) == "suspicious"
     assert safety_level(_node(hosting=True)) == "suspicious"
     assert safety_level(_node(self_signed=True)) == "unsafe"
@@ -117,3 +119,40 @@ def test_apply_intel_reads_ipapi_proxy_flag(monkeypatch):
     assert node.params["tags"] == ["🟡", "⚡"]
     assert stats["queried"] == 1
     assert stats["resolved"] == 1
+
+
+
+def test_ipv6_dnsbl_is_unverified_without_an_ipv6_lookup():
+    from vpnnode.filters.reputation import _dnsbl_zones_hit
+
+    hits, checked = _dnsbl_zones_hit(
+        "2001:4860:4860::8888", ["zen.spamhaus.org"]
+    )
+
+    assert hits == []
+    assert checked is False
+
+
+
+def test_ipv6_intel_remains_unknown_when_dnsbl_is_not_covered(monkeypatch):
+    def fake_query(ips):
+        return {
+            ip: {
+                "status": "success",
+                "query": ip,
+                "countryCode": "US",
+                "as": "AS15169 Google LLC",
+                "hosting": False,
+                "proxy": False,
+                "mobile": False,
+            }
+            for ip in ips
+        }
+
+    monkeypatch.setattr(intel_mod, "_query_ip_api", fake_query)
+    node = _node(exit_ip="2001:4860:4860::8888")
+
+    asyncio.run(apply_intel([node], {"intel_dnsbl_zones": ["zen.spamhaus.org"]}))
+
+    assert node.params["intel_status"] == "unknown"
+    assert node.params["safety"] == "unknown"

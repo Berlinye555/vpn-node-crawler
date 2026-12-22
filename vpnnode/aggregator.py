@@ -23,6 +23,11 @@ def aggregate(nodes: list[Node]) -> tuple[list[Node], dict]:
         fingerprint = node.fingerprint
         if fingerprint in seen:
             duplicates += 1
+            # Authorization is attached to the exact node fingerprint, not the
+            # winning display/source record. Preserve explicit opt-in on duplicates.
+            if node.params.get("active_probe_authorized") is True:
+                seen[fingerprint].params["active_probe_authorized"] = True
+                seen[fingerprint].params["active_probe_authorized_by"] = node.source
             continue
         seen[fingerprint] = node
     stats = {

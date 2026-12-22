@@ -1,8 +1,10 @@
 # VPN 节点爬虫
 
-每天从公开渠道抓取节点，经**五层过滤**（静态安全检查 → TCP/TLS/WS 探测 → IP 信誉 → mihomo 真实请求 → 质量限额）后，输出 Clash/Mihomo YAML 与 Base64 订阅。
+每天从公开渠道抓取节点，经**五阶段筛选**（静态安全检查 → IP 信誉与风险分级 → 基础 TCP/TLS 连通性检查 → mihomo 真实请求 → 质量限额）后，输出 Clash/Mihomo YAML 与 Base64 订阅。
 
 设计文档见 [docs/2026-11-18-vpn-node-crawler-design.md](docs/2026-11-18-vpn-node-crawler-design.md)。
+
+V2.0 精简重构说明见 [docs/V2.0-refactor.md](docs/V2.0-refactor.md)。本次重构增加节点连续发布与延迟历史，减少重复 TCP/TLS/WS 探测，并修复验证失败时放行、未知情报误标安全、IP 类型误判等问题。入口 IP 与出口 IP 相同时会复用情报查询结果。
 
 ## 能力边界
 
@@ -51,9 +53,9 @@ HTTPS_PROXY=http://127.0.0.1:7890 HTTP_PROXY=http://127.0.0.1:7890 \
 
 | 维度 | 取值 | 依据 |
 | --- | --- | --- |
-| 安全 | 🟢 安全 / 🟡 存疑 / 🔴 危险 | 自签证书、跳过校验、出口被标记 proxy/hosting、DNSBL 命中 |
+| 安全 | 🟢 安全 / 🟡 存疑 / 🔴 危险 / ❔ 未知 | 自签证书、跳过校验、出口被标记 proxy/hosting、DNSBL 命中；情报或 DNSBL 未完成时为未知 |
 | 速度 | ⚡ 快 / 🐢 慢（300–800ms 不标） | mihomo 真实请求延迟 |
-| IP 类型 | 🏠 住宅 / ☁️ CDN / 数据中心 / 移动 | 出口 IP 的 ASN 与 hosting 标记 |
+| IP 类型 | 🏠 住宅（需明确证据） / ☁️ CDN / 数据中心 / 移动 / 未知 | 出口 IP 的 ASN、hosting/mobile 与明确网络类型证据；国家代码本身不代表住宅 IP |
 
 ## 配置
 
@@ -124,3 +126,8 @@ https://gcore.jsdelivr.net/gh/Berlinye555/vpn-node-crawler@main/output/sub.base6
 ### 可选：私密订阅（Cloudflare Worker，当前未启用）
 
 `worker/` 目录提供 KV 存储 + 带密钥 URL 的私有方案，部署说明见 [worker/wrangler.toml](worker/wrangler.toml) 注释。注意 `workers.dev` 在国内不稳定，通常需要绑定自定义域名才可靠。
+
+
+### 主动探测授权
+
+在线采集到的公开节点默认只做静态检查和公开情报匹配，不会被主动连接。只有确实拥有节点或取得明确测试授权时，才在对应 `config/sources.yaml` 来源项添加 `active_probe_authorized: true`。未授权节点会进入 `output/candidates.json`，不会进入推荐订阅。当前仓库没有开启任何来源授权，`pinned_active_probe_authorized` 也为 `false`，因此定时任务会处于审计模式，保留上一份订阅而不刷新它。手动运行 `tools/local_check.py` 也只应针对自有或明确获准测试的节点。详见 [V2.0 重构说明](docs/V2.0-refactor.md)。

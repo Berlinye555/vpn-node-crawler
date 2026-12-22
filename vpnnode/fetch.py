@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from vpnnode.sources.common import safe_url_for_log
+
 import asyncio
 import logging
 import random
@@ -48,7 +50,7 @@ async def fetch_text(
             return await asyncio.to_thread(_fetch_sync, url, timeout, headers)
         except Exception as exc:
             last_error = exc
-            log.warning("fetch failed (%s/%s) %s: %s", attempt + 1, retries + 1, url, exc)
+            log.warning("fetch failed (%s/%s) %s: %s", attempt + 1, retries + 1, safe_url_for_log(url), type(exc).__name__)
             if attempt < retries:
                 await asyncio.sleep(1 << attempt)
     raise FetchError(f"{url}: {last_error}")
