@@ -1,191 +1,192 @@
 {
-  "generated_at": "2026-12-21T09:25:49.293157+00:00",
+  "generated_at": "2026-12-22T02:41:28.417228+00:00",
   "mode": "online",
   "stats": {
     "fetched": {
-      "total": 33088,
+      "total": 32071,
       "specs": 4,
       "urls": 18
     },
     "fetched_by_source": {
-      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 8981,
+      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 8961,
       "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 5365,
-      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 3413,
-      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 2835,
-      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 2564,
-      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 1992,
-      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 1656,
-      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 545,
+      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 3191,
+      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 2563,
+      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 2397,
+      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 1993,
+      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 1792,
       "https://leidahub.top/clash.yaml": 500,
-      "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt": 441,
-      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 434,
-      "v2ray_official": 381,
+      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 478,
+      "v2ray_official": 438,
+      "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt": 396,
       "https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/jingfu": 267,
-      "ar14n24b": 247,
+      "ar14n24b": 257,
       "v2ray_extractor": 205,
       "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 200,
       "farah_vpn": 200,
       "https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt": 199,
-      "soskeynet": 168,
-      "v2ray1_ng": 165,
+      "soskeynet": 166,
       "https://raw.githubusercontent.com/xiyaowong/freeFQ/main/v2ray": 160,
-      "prrofile_purple": 149,
-      "daily_configs": 141,
-      "icv2ray": 135,
-      "vpnsal": 133,
-      "gh_v2rayng": 126,
-      "irv2rey": 126,
+      "prrofile_purple": 157,
+      "v2ray1_ng": 147,
+      "icv2ray": 136,
+      "gh_v2rayng": 127,
+      "irv2rey": 127,
+      "daily_configs": 124,
       "shadowsocks_phs": 120,
       "https://raw.githubusercontent.com/hermanb001/ProxyTest/main/subscribe/hellopool": 118,
+      "vpnsal": 113,
       "hopev2ray": 103,
       "v2ry_proxy": 101,
+      "v2raybaaz": 98,
       "bigsmoke_config": 97,
-      "v2raybaaz": 97,
-      "vpnv2r4y": 94,
-      "shh_proxy": 79,
+      "vpnv2r4y": 96,
+      "shh_proxy": 76,
       "v2rayargon": 68,
-      "clashv8": 63,
+      "oneclickvpnkeys": 65,
+      "clashv8": 62,
       "xlyv2ray": 61,
-      "vmesskhodam": 54,
-      "oneclickvpnkeys": 54,
-      "PrivateVPNs": 52,
-      "VlessConfig": 52,
-      "v2ray_confing33": 40,
+      "v2ray_confing33": 57,
+      "PrivateVPNs": 54,
+      "VlessConfig": 54,
+      "vmesskhodam": 52,
       "i10vpn": 30,
       "https://raw.githubusercontent.com/zhangkaiitugithub/passcro/main/speednodes.yaml": 27,
       "https://raw.githubusercontent.com/ripaojiedian/freenode/main/sub": 23,
+      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 23,
       "https://raw.githubusercontent.com/freefq/free/master/v2": 14,
       "local": 13
     },
     "aggregate": {
-      "input": 33088,
-      "unique": 13470,
-      "duplicates": 19618,
+      "input": 32071,
+      "unique": 13711,
+      "duplicates": 18360,
       "by_source": {
         "pinned": 13,
-        "github": 12949,
-        "subscription": 55,
-        "telegram": 453
+        "github": 13114,
+        "subscription": 61,
+        "telegram": 523
       },
       "by_protocol": {
-        "ss": 2200,
-        "vless": 7012,
-        "vmess": 2994,
-        "trojan": 678,
-        "hysteria": 10,
-        "hysteria2": 534,
-        "anytls": 9,
-        "http": 27,
-        "wireguard": 1,
+        "ss": 2324,
+        "vless": 6983,
+        "vmess": 3094,
+        "trojan": 683,
+        "hysteria": 15,
+        "hysteria2": 538,
+        "anytls": 11,
+        "http": 43,
+        "socks5": 8,
+        "wireguard": 7,
         "ssr": 2,
         "tuic": 3
       }
     },
     "precheck": {
-      "kept": 11441,
-      "rejected": 2029,
+      "kept": 11617,
+      "rejected": 2094,
       "reasons": {
-        "insecure_tls": 1924,
+        "insecure_tls": 1952,
         "private_address": 16,
-        "unsupported_protocol": 52,
+        "unsupported_protocol": 89,
         "weak_cipher": 31,
         "unsupported_flow": 6
       }
     },
     "probe": {
-      "probed": 11441,
-      "failed": 3586,
-      "bad_cert": 358,
-      "ws_dead": 1661
+      "probed": 11617,
+      "failed": 3483,
+      "bad_cert": 327,
+      "ws_dead": 1289
     },
     "reputation": {
       "enabled": true,
-      "resolved_ips": 7992,
-      "dnsbl_hits": 189,
-      "dnsbl_unverified": 6492,
-      "unverified": 461,
-      "rejected": 291
+      "resolved_ips": 8186,
+      "dnsbl_hits": 166,
+      "dnsbl_unverified": 6750,
+      "unverified": 458,
+      "rejected": 256
     },
     "alive": {
-      "input": 11150,
-      "tested": 8950,
-      "reliable": 2829,
-      "dead": 6121,
+      "input": 11361,
+      "tested": 9161,
+      "reliable": 3408,
+      "dead": 5753,
       "unstable": 0,
       "samples": 1
     },
     "exit_probe": {
-      "tested": 2829,
-      "resolved": 2760,
-      "batches": 10,
+      "tested": 3408,
+      "resolved": 3263,
+      "batches": 12,
       "failed_batches": 0
     },
     "quality": {
       "kept": 600,
-      "rejected": 2229,
+      "rejected": 2808,
       "reasons": {
-        "ws_dead": 13,
-        "connect_failed": 13,
-        "slow_handshake": 1,
-        "bad_certificate": 7,
-        "over_group_limit": 1331,
-        "over_total_limit": 864
+        "ws_dead": 40,
+        "connect_failed": 4,
+        "bad_certificate": 5,
+        "over_group_limit": 1641,
+        "over_total_limit": 1118
       }
     },
     "tagging": {
-      "queried": 442,
-      "resolved": 442,
-      "dnsbl_hits": 95,
+      "queried": 453,
+      "resolved": 453,
+      "dnsbl_hits": 149,
       "dnsbl_by_zone": {
-        "zen.spamhaus.org": 88,
-        "dnsbl.dronebl.org": 16,
-        "bl.spamcop.net": 2
+        "zen.spamhaus.org": 135,
+        "dnsbl.dronebl.org": 35,
+        "bl.spamcop.net": 1
       },
       "by_ip_type": {
-        "datacenter": 310,
-        "residential": 259,
-        "unknown": 15,
-        "cdn": 8,
-        "mobile": 8
+        "datacenter": 278,
+        "residential": 269,
+        "unknown": 24,
+        "cdn": 18,
+        "mobile": 11
       },
       "by_safety": {
-        "suspicious": 484,
-        "safe": 116
+        "suspicious": 477,
+        "safe": 123
       },
       "by_latency": {
-        "fast": 156,
-        "medium": 444
+        "fast": 171,
+        "medium": 429
       },
-      "ip_score_avg": 59.8
+      "ip_score_avg": 56.6
     },
     "final": 600,
     "final_by_source": {
-      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 133,
-      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 97,
-      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 86,
-      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 82,
-      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 74,
-      "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 45,
-      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 32,
-      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 18,
+      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base6": 139,
+      "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt": 114,
+      "https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt": 98,
+      "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml": 80,
+      "https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxi": 57,
+      "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.t": 35,
+      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity": 31,
       "local": 13,
-      "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt": 5,
-      "https://leidahub.top/clash.yaml": 5,
-      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 4,
+      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 9,
+      "ar14n24b": 6,
+      "v2ray_official": 6,
+      "https://raw.githubusercontent.com/ssrsub/ssr/master/v2ray": 3,
+      "https://leidahub.top/clash.yaml": 3,
       "https://raw.githubusercontent.com/YasserDivaR/pr0xy/main/ShadowSocks2021.txt": 3,
-      "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/All_Configs_base6": 2,
-      "ar14n24b": 1
+      "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml": 2,
+      "vpnv2r4y": 1
     },
     "timings": {
-      "fetch": 8.2,
+      "fetch": 6.4,
       "aggregate": 0.1,
       "precheck": 0.1,
-      "probe": 118.0,
-      "reputation": 165.8,
-      "alive": 191.6,
-      "exit": 87.9,
-      "quality": 0.0,
-      "intel": 11.8
+      "probe": 113.1,
+      "reputation": 192.6,
+      "alive": 183.4,
+      "exit": 118.3,
+      "quality": 0.1,
+      "intel": 10.1
     }
   },
   "failed_sources": [],
@@ -287,7 +288,7 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "https://a*******9.com #2",
+      "name": "🇫🇷FR_1|1.1MB/s",
       "protocol": "hysteria",
       "server": "62.210.70.191",
       "port": 33221,
@@ -407,14 +408,6 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "@OutlineReleasedKey #1",
-      "protocol": "hysteria2",
-      "server": "promo.betust.net",
-      "port": 443,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
       "name": "Telegram@vpnjey #6",
       "protocol": "hysteria2",
       "server": "179.61.138.145",
@@ -527,10 +520,10 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "Telegram@vpnjey #20",
-      "protocol": "hysteria2",
-      "server": "179.61.138.145",
-      "port": 36264,
+      "name": "🇫🇷[www.v2nodes.com] trojan-FR-... #2",
+      "protocol": "trojan",
+      "server": "159.69.25.32",
+      "port": 2053,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
@@ -539,14 +532,6 @@
       "protocol": "trojan",
       "server": "www.wto.org",
       "port": 8443,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇫🇷[www.v2nodes.com] trojan-FR-... #3",
-      "protocol": "trojan",
-      "server": "159.69.25.32",
-      "port": 2053,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
@@ -575,7 +560,7 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇭🇰 香港|@ripaojiedian",
+      "name": "🇭🇰HK_1|1.1MB/s",
       "protocol": "anytls",
       "server": "56481.df6h451rh.xin",
       "port": 443,
@@ -583,105 +568,121 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇯🇵 日本6|@ripaojiedian",
-      "protocol": "vmess",
-      "server": "82.47.148.33",
-      "port": 11371,
-      "reason": "insecure_tls",
+      "name": "🇭🇰 香港3|@ripaojiedian",
+      "protocol": "anytls",
+      "server": "ibsdsf.df6h451rh.xin",
+      "port": 443,
+      "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇨🇭 瑞士 | CHE",
+      "name": "🇧🇪 比利时 | BEL",
       "protocol": "vmess",
-      "server": "82.153.233.35",
+      "server": "188.191.111.58",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇩🇪 德国 | DEU",
+      "name": "🇩🇪 德国 | DEU 5",
       "protocol": "vmess",
-      "server": "158.173.140.208",
+      "server": "151.242.31.179",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇩🇪 德国 | DEU 10",
+      "name": "🇩🇪 德国 | DEU 8",
       "protocol": "vmess",
-      "server": "82.153.62.6",
+      "server": "64.204.147.15",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇪🇸 西班牙 | ESP",
+      "name": "🇩🇪 德国 | DEU 11",
       "protocol": "vmess",
-      "server": "93.177.115.51",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸 美国 | USA 7",
-      "protocol": "vmess",
-      "server": "173.232.182.98",
+      "server": "151.242.31.53",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇩🇪DE_20|1.6MB/s",
+      "name": "🇮🇹 意大利 | ITA 2",
       "protocol": "vmess",
-      "server": "82.153.62.78",
+      "server": "202.50.253.141",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇺🇸US_14|2.5MB/s",
+      "name": "🇺🇸 美国 | USA 9",
       "protocol": "vmess",
-      "server": "76.9.109.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇧🇪BE_4|1.4MB/s",
-      "protocol": "vmess",
-      "server": "188.191.111.46",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸US_15|2.1MB/s",
-      "protocol": "vmess",
-      "server": "173.232.182.42",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇨🇭CH_6|1.6MB/s",
-      "protocol": "vmess",
-      "server": "82.153.233.42",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇩🇪DE_21|2.3MB/s",
-      "protocol": "vmess",
-      "server": "64.204.147.143",
+      "server": "76.9.109.8",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "GB_speednode_0008",
+      "name": "🇩🇪DE_18|1.0MB/s",
+      "protocol": "vmess",
+      "server": "151.242.31.87",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇩🇪DE_13|2.4MB/s",
+      "protocol": "vmess",
+      "server": "64.204.147.249",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇷🇴RO_1|1.2MB/s",
       "protocol": "http",
-      "server": "212.102.63.31",
+      "server": "193.176.84.26",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇩🇪DE_15|3.6MB/s",
+      "protocol": "http",
+      "server": "172.64.68.89",
+      "port": 443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇫🇷FR_2|1.0MB/s",
+      "protocol": "hysteria",
+      "server": "195.154.44.227",
+      "port": 55668,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇸🇬SG_1|1.8MB/s",
+      "protocol": "http",
+      "server": "149.88.99.209",
+      "port": 9443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_7|3.3MB/s",
+      "protocol": "vmess",
+      "server": "173.232.182.114",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "DE_speednode_0003",
+      "protocol": "http",
+      "server": "149.36.50.1",
       "port": 443,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
@@ -695,31 +696,47 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "NL_speednode_0016",
+      "name": "NL_speednode_0022",
       "protocol": "http",
-      "server": "84.17.47.125",
+      "server": "84.17.47.124",
       "port": 9002,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇺🇸 美国 | USA 2",
+      "name": "RO_speednode_0024",
+      "protocol": "http",
+      "server": "193.176.84.24",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "US_speednode_0027",
+      "protocol": "http",
+      "server": "172.64.69.89",
+      "port": 443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇮🇹IT_3|2.2MB/s",
       "protocol": "vmess",
-      "server": "173.232.182.141",
+      "server": "185.164.175.133",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇺🇸US_19|1.6MB/s",
-      "protocol": "vmess",
-      "server": "173.232.182.134",
-      "port": 1270,
-      "reason": "insecure_tls",
+      "name": "🇯🇵JP_1|1.5MB/s",
+      "protocol": "anytls",
+      "server": "taiji.lol",
+      "port": 51299,
+      "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇨🇿CZ_1|2.9MB/s",
+      "name": "🇨🇿CZ_1|3.2MB/s",
       "protocol": "http",
       "server": "185.216.35.66",
       "port": 443,
@@ -727,23 +744,7 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇺🇸US_21|1.3MB/s|R002-260618",
-      "protocol": "http",
-      "server": "138.199.35.207",
-      "port": 9002,
-      "reason": "unsupported_protocol",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇳🇱NL_4|3.2MB/s",
-      "protocol": "http",
-      "server": "84.17.47.123",
-      "port": 9002,
-      "reason": "unsupported_protocol",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸US_22|1.4MB/s",
+      "name": "🇺🇸US_8|1.2MB/s",
       "protocol": "hysteria",
       "server": "204.202.24.20",
       "port": 35678,
@@ -751,129 +752,369 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇷🇴RO_1|1.1MB/s",
+      "name": "🇺🇸US_9|3.5MB/s|R002-260618",
       "protocol": "http",
-      "server": "193.176.84.26",
+      "server": "138.199.35.219",
       "port": 9002,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇫🇷FR_1|1.3MB/s|R002-260618",
+      "name": "🇷🇴RO_3|4.2MB/s",
       "protocol": "http",
-      "server": "149.102.245.65",
+      "server": "193.176.84.27",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇷🇴RO_4|3.6MB/s",
+      "protocol": "http",
+      "server": "193.176.84.19",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_10|3.1MB/s",
+      "protocol": "http",
+      "server": "138.199.35.216",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_11|3.5MB/s|R002-260618",
+      "protocol": "http",
+      "server": "138.199.35.217",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_12|3.3MB/s",
+      "protocol": "http",
+      "server": "138.199.35.200",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇷🇴RO_5|2.4MB/s",
+      "protocol": "http",
+      "server": "193.176.84.34",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_13|1.1MB/s",
+      "protocol": "http",
+      "server": "138.199.35.212",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_14|2.1MB/s",
+      "protocol": "http",
+      "server": "38.95.111.226",
+      "port": 9443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇧🇦BA_1|3.1MB/s|P002-260618",
+      "protocol": "http",
+      "server": "185.164.35.16",
+      "port": 9443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇷🇴RO_10|4.1MB/s",
+      "protocol": "http",
+      "server": "193.176.84.25",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_15|1.5MB/s",
+      "protocol": "http",
+      "server": "138.199.35.197",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇳🇱NL_5|1.0MB/s",
+      "protocol": "http",
+      "server": "84.17.47.123",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_16|2.1MB/s",
+      "protocol": "socks5",
+      "server": "216.132.114.27",
+      "port": 62000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇪🇨EC_1|1.9MB/s",
+      "protocol": "http",
+      "server": "38.165.231.71",
+      "port": 9443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_17|1.4MB/s",
+      "protocol": "hysteria",
+      "server": "137.175.82.42",
+      "port": 20022,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇹🇭TH_1|1.5MB/s",
+      "protocol": "socks5",
+      "server": "87.84.49.140",
+      "port": 62000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇹🇭TH_2|1.6MB/s",
+      "protocol": "socks5",
+      "server": "103.14.164.30",
+      "port": 42000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇯🇵JP_2|1.6MB/s",
+      "protocol": "socks5",
+      "server": "103.248.150.50",
+      "port": 42000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇲🇽MX_3|3.0MB/s",
+      "protocol": "socks5",
+      "server": "72.57.228.87",
+      "port": 62000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇯🇵JP_3|2.0MB/s",
+      "protocol": "socks5",
+      "server": "103.248.150.66",
+      "port": 42000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇮🇩ID_1|1.8MB/s",
+      "protocol": "socks5",
+      "server": "198.87.102.86",
+      "port": 62000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇭🇰HK_2|1.0MB/s",
+      "protocol": "anytls",
+      "server": "5641sdds.df6h451rh.xin",
       "port": 443,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "❓Other_2|1.0MB/s",
+      "name": "🇯🇵JP_4|4.2MB/s",
+      "protocol": "socks5",
+      "server": "103.248.150.238",
+      "port": 42000,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸US_23|1.7MB/s",
+      "protocol": "hysteria",
+      "server": "137.175.82.41",
+      "port": 25673,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇨🇳CN_1|1.7MB/s",
       "protocol": "wireguard",
-      "server": "8.6.112.207",
-      "port": 8742,
+      "server": "8.6.112.23",
+      "port": 928,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇦🇺AU_1|1.7MB/s",
+      "name": "🇨🇳CN_2|2.0MB/s",
+      "protocol": "wireguard",
+      "server": "8.6.112.100",
+      "port": 878,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇨🇳CN_3|1.7MB/s",
+      "protocol": "wireguard",
+      "server": "8.6.112.100",
+      "port": 955,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇨🇳CN_4|1.8MB/s",
+      "protocol": "wireguard",
+      "server": "162.159.192.3",
+      "port": 4500,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇨🇳CN_5|1.9MB/s",
+      "protocol": "wireguard",
+      "server": "162.159.192.6",
+      "port": 2408,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇨🇳CN_6|3.5MB/s",
+      "protocol": "wireguard",
+      "server": "162.159.192.7",
+      "port": 4500,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "❓Other_1|2.1MB/s",
+      "protocol": "wireguard",
+      "server": "162.159.192.5",
+      "port": 2408,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇷🇴RO_8|2.3MB/s",
       "protocol": "http",
-      "server": "103.62.50.130",
+      "server": "193.176.84.20",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇭🇰HK_3|2.4MB/s",
+      "protocol": "http",
+      "server": "34.96.238.40",
+      "port": 8080,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇵🇱PL_1|3.5MB/s",
+      "protocol": "http",
+      "server": "37.120.156.18",
       "port": 443,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇷🇴RO_2|1.7MB/s",
+      "name": "🇵🇹PT_1|2.1MB/s",
       "protocol": "http",
-      "server": "193.176.84.22",
+      "server": "149.22.86.14",
+      "port": 443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇷🇴RO_9|1.3MB/s",
+      "protocol": "http",
+      "server": "193.176.84.35",
       "port": 9002,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇷🇴RO_3|3.2MB/s",
+      "name": "🇮🇸IS_1|1.5MB/s",
       "protocol": "http",
-      "server": "193.176.84.40",
-      "port": 9002,
+      "server": "185.165.170.1",
+      "port": 9443,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇨🇭CH_7|2.7MB/s",
+      "name": "🇦🇹 奥地利 | AUT",
       "protocol": "vmess",
-      "server": "82.153.233.51",
+      "server": "82.110.60.105",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇦🇷 阿根廷 | ARG",
+      "name": "🇧🇪 比利时 | BEL 2",
       "protocol": "vmess",
-      "server": "89.40.166.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇦🇺 澳大利亚 | AUS",
-      "protocol": "vmess",
-      "server": "158.173.18.8",
+      "server": "82.152.192.94",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇧🇪 比利时 | BEL",
+      "name": "🇧🇬 保加利亚 | BGR",
       "protocol": "vmess",
-      "server": "188.191.111.48",
+      "server": "82.22.99.8",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇨🇦 加拿大 | CAN 2",
+      "name": "🇨🇭 瑞士 | CHE 2",
       "protocol": "vmess",
-      "server": "178.93.212.168",
+      "server": "178.83.209.141",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇩🇪 德国 | DEU 2",
+      "name": "🇩🇪 德国 | DEU",
       "protocol": "vmess",
-      "server": "82.153.62.105",
-      "port": 11371,
+      "server": "107.149.35.17",
+      "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
       "name": "🇩🇪 德国 | DEU 3",
       "protocol": "vmess",
-      "server": "151.242.31.42",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇩🇪 德国 | DEU 5",
-      "protocol": "vmess",
-      "server": "82.153.62.60",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇩🇪 德国 | DEU 6",
-      "protocol": "vmess",
-      "server": "64.204.147.188",
+      "server": "151.242.31.188",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇩🇪 德国 | DEU 8",
+      "name": "🇩🇪 德国 | DEU 4",
       "protocol": "vmess",
-      "server": "151.242.31.168",
+      "server": "151.242.31.17",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇩🇪 德国 | DEU 7",
+      "protocol": "vmess",
+      "server": "151.242.31.96",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
@@ -881,15 +1122,39 @@
     {
       "name": "🇩🇪 德国 | DEU 9",
       "protocol": "vmess",
-      "server": "64.204.147.179",
+      "server": "151.242.31.159",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇩🇪 德国 | DEU 10",
+      "protocol": "vmess",
+      "server": "64.204.147.17",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇩🇪 德国 | DEU 15",
+      "name": "🇪🇸 西班牙 | ESP",
       "protocol": "vmess",
-      "server": "64.204.147.123",
+      "server": "151.247.78.6",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇫🇷 法国 | FRA",
+      "protocol": "vmess",
+      "server": "178.93.91.17",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇬🇧 英国 | GBR",
+      "protocol": "vmess",
+      "server": "87.82.61.78",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
@@ -897,113 +1162,169 @@
     {
       "name": "🇬🇧 英国 | GBR 3",
       "protocol": "vmess",
-      "server": "87.83.1.33",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇮🇹 意大利 | ITA 2",
-      "protocol": "vmess",
-      "server": "185.164.175.51",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇮🇹 意大利 | ITA 3",
-      "protocol": "vmess",
-      "server": "202.50.253.24",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇮🇹 意大利 | ITA 5",
-      "protocol": "vmess",
-      "server": "185.164.175.144",
+      "server": "87.82.61.35",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇮🇹 意大利 | ITA 8",
+      "name": "🇬🇧 英国 | GBR 4",
       "protocol": "vmess",
-      "server": "202.50.253.141",
+      "server": "82.110.49.15",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇯🇵 日本 | JPN",
+      "name": "🇭🇰 香港 | HKG",
       "protocol": "hysteria2",
-      "server": "156.231.116.252",
-      "port": 10646,
+      "server": "209.9.200.67",
+      "port": 20000,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇳🇬 尼日利亚 | NGA",
+      "name": "🇭🇺 匈牙利 | HUN",
       "protocol": "vmess",
-      "server": "31.57.98.6",
+      "server": "87.229.35.17",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇮🇪 爱尔兰 | IRL",
+      "protocol": "vmess",
+      "server": "151.245.149.17",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇮🇹 意大利 | ITA",
+      "protocol": "vmess",
+      "server": "185.164.175.69",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇸🇪 瑞典 | SWE 3",
+      "name": "🇯🇵 日本 | JPN #1",
+      "protocol": "trojan",
+      "server": "aws-jp02v4.52pokemon66.cc",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇰🇷 韩国 | KOR #1",
+      "protocol": "hysteria2",
+      "server": "43.201.24.251",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇷🇴 罗马尼亚 | ROU",
       "protocol": "vmess",
-      "server": "151.247.88.42",
+      "server": "172.111.130.15",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇹🇼 🇨🇳 台湾 | TWN",
-      "protocol": "anytls",
-      "server": "taiji.lol",
-      "port": 27456,
-      "reason": "unsupported_protocol",
+      "name": "🇸🇪 瑞典 | SWE",
+      "protocol": "vmess",
+      "server": "151.247.88.89",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇸🇬 新加坡 | SGP #1",
+      "protocol": "hysteria2",
+      "server": "13.228.25.1",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸 美国 | USA 3",
+      "protocol": "vmess",
+      "server": "173.232.182.71",
+      "port": 1270,
+      "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
       "name": "🇺🇸 美国 | USA 4",
       "protocol": "vmess",
-      "server": "139.64.165.128",
-      "port": 1270,
+      "server": "45.43.192.6",
+      "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
       "name": "🇺🇸 美国 | USA 5",
       "protocol": "vmess",
-      "server": "76.9.109.26",
+      "server": "188.221.171.17",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇺🇸 美国 | USA 6",
+      "name": "🇺🇸 美国 | USA 7",
       "protocol": "vmess",
-      "server": "173.232.182.96",
-      "port": 11371,
+      "server": "172.252.128.8",
+      "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
       "name": "🇺🇸 美国 | USA 8",
       "protocol": "vmess",
-      "server": "76.9.109.44",
+      "server": "45.43.206.26",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇻🇳 越南 | VNM",
-      "protocol": "anytls",
-      "server": "see.dongliyun.click",
-      "port": 12344,
-      "reason": "unsupported_protocol",
+      "name": "🇺🇸 美国 | USA 10",
+      "protocol": "vmess",
+      "server": "45.43.206.98",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸 美国 | USA 12",
+      "protocol": "vmess",
+      "server": "76.9.109.51",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸 美国 | USA 13",
+      "protocol": "hysteria2",
+      "server": "172.236.231.131",
+      "port": 20000,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸 美国 | USA 16",
+      "protocol": "hysteria2",
+      "server": "172.235.33.118",
+      "port": 20000,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇺🇸 美国 | USA 18",
+      "protocol": "vmess",
+      "server": "45.43.192.35",
+      "port": 1270,
+      "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
@@ -1019,14 +1340,6 @@
       "protocol": "http",
       "server": "152.233.16.174",
       "port": 9443,
-      "reason": "unsupported_protocol",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "DE_speednode_0003",
-      "protocol": "http",
-      "server": "149.36.50.1",
-      "port": 443,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
@@ -1063,6 +1376,14 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
+      "name": "GB_speednode_0008",
+      "protocol": "http",
+      "server": "212.102.63.31",
+      "port": 443,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
       "name": "IE_speednode_0009",
       "protocol": "http",
       "server": "34.249.214.108",
@@ -1087,6 +1408,14 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
+      "name": "NL_speednode_0016",
+      "protocol": "http",
+      "server": "84.17.47.125",
+      "port": 9002,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
       "name": "NL_speednode_0018",
       "protocol": "http",
       "server": "84.17.47.147",
@@ -1103,14 +1432,6 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "NL_speednode_0022",
-      "protocol": "http",
-      "server": "84.17.47.124",
-      "port": 9002,
-      "reason": "unsupported_protocol",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
       "name": "NN_speednode_0023",
       "protocol": "http",
       "server": "usgp1-cdn-route.couldflare-cdn.com",
@@ -1119,170 +1440,154 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "RO_speednode_0024",
-      "protocol": "http",
-      "server": "193.176.84.24",
-      "port": 9002,
+      "name": "🇨🇦 加拿大 | CAN 2",
+      "protocol": "trojan",
+      "server": "f01.fzvip1.com",
+      "port": 27300,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "ProxyPool | 🇩🇪 德国 | DEU 4",
+      "protocol": "vmess",
+      "server": "82.153.62.42",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "ProxyPool | 🇩🇪 德国 | DEU 7",
+      "protocol": "vmess",
+      "server": "185.83.181.133",
+      "port": 46180,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "ProxyPool | 🇫🇷 法国 | FRA",
+      "protocol": "hysteria",
+      "server": "163.172.117.163",
+      "port": 36699,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "US_speednode_0027",
-      "protocol": "http",
-      "server": "172.64.69.89",
+      "name": "🇬🇷 希腊 | GRC",
+      "protocol": "vmess",
+      "server": "82.47.179.17",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "ProxyPool | 🇭🇰 香港 | HKG",
+      "protocol": "anytls",
+      "server": "taiji.lol",
+      "port": 42105,
+      "reason": "unsupported_protocol",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇭🇰 香港 | HKG 9",
+      "protocol": "trojan",
+      "server": "f01.fzvip1.com",
+      "port": 27120,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇮🇹 意大利 | ITA 3",
+      "protocol": "vmess",
+      "server": "202.50.253.51",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇰🇷 韩国 | KOR",
+      "protocol": "trojan",
+      "server": "f01.fzvip1.com",
+      "port": 27190,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇱🇰 LK_219",
+      "protocol": "vmess",
+      "server": "95.134.118.6",
+      "port": 11371,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇱🇰 LK_220",
+      "protocol": "vmess",
+      "server": "95.134.118.8",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇳🇬 尼日利亚 | NGA",
+      "protocol": "trojan",
+      "server": "152.175.12.244",
+      "port": 55619,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇳🇴 挪威 | NOR",
+      "protocol": "trojan",
+      "server": "152.175.12.244",
+      "port": 55619,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇸🇬 新加坡 | SGP",
+      "protocol": "vmess",
+      "server": "158.173.142.8",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇸🇬 新加坡 | SGP 2",
+      "protocol": "vmess",
+      "server": "151.247.107.26",
+      "port": 1270,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇹🇷 土耳其 | TUR",
+      "protocol": "trojan",
+      "server": "152.175.12.244",
+      "port": 55619,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "🇹🇼 🇨🇳 台湾 | TWN",
+      "protocol": "anytls",
+      "server": "rtifgjdr.df6h451rh.xin",
       "port": 443,
       "reason": "unsupported_protocol",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇧🇬 保加利亚 | BGR",
+      "name": "🇺🇸 美国 | USA 2",
+      "protocol": "hysteria2",
+      "server": "129.153.220.80",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
+    },
+    {
+      "name": "ProxyPool | 🇺🇸 美国 | USA 4",
       "protocol": "vmess",
-      "server": "82.22.99.17",
+      "server": "45.43.192.17",
       "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇨🇦 加拿大 | CAN 7",
-      "protocol": "vmess",
-      "server": "178.93.212.161",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇨🇦 加拿大 | CAN 8",
-      "protocol": "vmess",
-      "server": "178.93.212.177",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇨🇭 瑞士 | CHE",
-      "protocol": "vmess",
-      "server": "178.83.209.24",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇨🇭 瑞士 | CHE 2",
-      "protocol": "vmess",
-      "server": "178.83.209.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇨🇴 哥伦比亚 | COL",
-      "protocol": "vmess",
-      "server": "78.105.114.8",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇩🇪 德国 | DEU",
-      "protocol": "vmess",
-      "server": "151.242.31.188",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇩🇪 德国 | DEU 2",
-      "protocol": "vmess",
-      "server": "82.153.62.62",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇩🇪 德国 | DEU 4",
-      "protocol": "vmess",
-      "server": "151.242.31.15",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇩🇪 德国 | DEU 6",
-      "protocol": "vmess",
-      "server": "82.153.62.24",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇩🇪 德国 | DEU 7",
-      "protocol": "vmess",
-      "server": "151.242.31.69",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇩🇪 德国 | DEU 8",
-      "protocol": "vmess",
-      "server": "82.153.62.33",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇩🇪 德国 | DEU 14",
-      "protocol": "vmess",
-      "server": "64.204.147.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇩🇪 德国 | DEU 15",
-      "protocol": "vmess",
-      "server": "151.242.31.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇪🇸 西班牙 | ESP 2",
-      "protocol": "vmess",
-      "server": "93.177.115.33",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇮🇹 意大利 | ITA",
-      "protocol": "vmess",
-      "server": "202.50.253.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇸🇪 瑞典 | SWE 2",
-      "protocol": "vmess",
-      "server": "151.247.88.51",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸 美国 | USA",
-      "protocol": "vmess",
-      "server": "173.232.182.114",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇺🇸 美国 | USA 2",
-      "protocol": "vmess",
-      "server": "45.43.192.87",
-      "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
@@ -1295,209 +1600,33 @@
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "ProxyPool | 🇺🇸 美国 | USA 6",
+      "name": "ProxyPool | 🇺🇸 美国 | USA 7",
       "protocol": "vmess",
-      "server": "158.173.6.8",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "ProxyPool | 🇺🇸 美国 | USA 8",
-      "protocol": "vmess",
-      "server": "185.155.103.8",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸 美国 | USA 10",
-      "protocol": "vmess",
-      "server": "173.232.182.62",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸 美国 | USA 12",
-      "protocol": "vmess",
-      "server": "173.232.182.116",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸 美国 | USA 15",
-      "protocol": "vmess",
-      "server": "76.9.109.78",
+      "server": "176.116.34.6",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇺🇸 美国 | USA 16",
+      "name": "ProxyPool | 🇺🇸 美国 | USA 9",
       "protocol": "vmess",
-      "server": "172.252.128.26",
+      "server": "40.27.216.44",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
     },
     {
-      "name": "🇺🇸 美国 | USA 17",
+      "name": "ProxyPool | 🇺🇸 美国 | USA 10",
       "protocol": "vmess",
-      "server": "173.232.182.80",
-      "port": 1270,
+      "server": "45.43.206.159",
+      "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "🇺🇸 美国 | USA 18",
-      "protocol": "vmess",
-      "server": "40.27.216.71",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml"
-    },
-    {
-      "name": "英国 008",
-      "protocol": "vmess",
-      "server": "82.110.60.89",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 009",
-      "protocol": "vmess",
-      "server": "82.22.99.15",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 010",
-      "protocol": "vmess",
-      "server": "82.152.192.201",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "乌克兰 006",
-      "protocol": "vmess",
-      "server": "188.191.111.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "乌克兰 008",
-      "protocol": "vmess",
-      "server": "188.191.111.18",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 012",
-      "protocol": "vmess",
-      "server": "82.153.62.187",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 013",
-      "protocol": "vmess",
-      "server": "82.153.62.151",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 014",
-      "protocol": "vmess",
-      "server": "82.153.62.62",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 016",
-      "protocol": "vmess",
-      "server": "82.153.62.24",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 017",
-      "protocol": "vmess",
-      "server": "82.153.62.89",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "伊朗 004",
-      "protocol": "vmess",
-      "server": "151.242.31.197",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "伊朗 005",
-      "protocol": "vmess",
-      "server": "151.242.31.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 017",
-      "protocol": "vmess",
-      "server": "64.204.147.150",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 018",
-      "protocol": "vmess",
-      "server": "64.204.147.51",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 020",
-      "protocol": "vmess",
-      "server": "64.204.147.60",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 021",
-      "protocol": "vmess",
-      "server": "64.204.147.215",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 022",
-      "protocol": "vmess",
-      "server": "64.204.147.125",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
     },
     {
       "name": "美国 023",
       "protocol": "vmess",
-      "server": "64.204.147.107",
+      "server": "64.204.147.197",
       "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
@@ -1505,47 +1634,7 @@
     {
       "name": "美国 024",
       "protocol": "vmess",
-      "server": "64.204.147.96",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "荷兰 002",
-      "protocol": "vmess",
-      "server": "95.155.131.33",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "乌克兰 009",
-      "protocol": "vmess",
-      "server": "178.93.212.42",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "乌克兰 010",
-      "protocol": "vmess",
-      "server": "178.93.212.177",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "乌克兰 011",
-      "protocol": "vmess",
-      "server": "178.93.212.35",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "乌克兰 012",
-      "protocol": "vmess",
-      "server": "178.93.212.6",
+      "server": "173.232.182.114",
       "port": 11371,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
@@ -1553,221 +1642,13 @@
     {
       "name": "美国 025",
       "protocol": "vmess",
-      "server": "173.232.182.87",
+      "server": "76.9.109.15",
       "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 027",
-      "protocol": "vmess",
-      "server": "173.232.182.143",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 028",
-      "protocol": "vmess",
-      "server": "173.232.182.150",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 029",
-      "protocol": "vmess",
-      "server": "173.232.182.168",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 030",
-      "protocol": "vmess",
-      "server": "76.9.109.33",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 031",
-      "protocol": "vmess",
-      "server": "76.9.109.69",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 032",
-      "protocol": "vmess",
-      "server": "172.252.128.44",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 033",
-      "protocol": "vmess",
-      "server": "38.107.226.144",
-      "port": 1270,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
     },
     {
       "name": "美国 034",
-      "protocol": "vmess",
-      "server": "45.43.206.125",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "捷克 001",
-      "protocol": "vmess",
-      "server": "193.151.160.8",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 035",
-      "protocol": "vmess",
-      "server": "40.27.216.53",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 036",
-      "protocol": "vmess",
-      "server": "40.27.216.78",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 037",
-      "protocol": "vmess",
-      "server": "40.27.216.69",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "伊朗 007",
-      "protocol": "vmess",
-      "server": "151.247.88.78",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "瑞士 002",
-      "protocol": "vmess",
-      "server": "178.83.209.60",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "英国 018",
-      "protocol": "vmess",
-      "server": "82.153.233.42",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "德国 001",
-      "protocol": "vmess",
-      "server": "212.60.154.8",
-      "port": 1270,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "西班牙 002",
-      "protocol": "vmess",
-      "server": "93.177.115.78",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "西班牙 003",
-      "protocol": "vmess",
-      "server": "93.177.115.96",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "伊朗 008",
-      "protocol": "vmess",
-      "server": "151.247.78.15",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "新西兰 002",
-      "protocol": "vmess",
-      "server": "202.50.253.123",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 038",
-      "protocol": "vmess",
-      "server": "uk01a.anyco.vip",
-      "port": 443,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "罗马尼亚 003",
-      "protocol": "vmess",
-      "server": "176.126.194.15",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "罗马尼亚 004",
-      "protocol": "vmess",
-      "server": "176.126.194.6",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "罗马尼亚 005",
-      "protocol": "vmess",
-      "server": "176.126.194.24",
-      "port": 11371,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "中国 002",
-      "protocol": "vmess",
-      "server": "27.42.148.3",
-      "port": 22222,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "中国 003",
-      "protocol": "vmess",
-      "server": "guangzhou.ednovas.life",
-      "port": 22222,
-      "reason": "insecure_tls",
-      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
-    },
-    {
-      "name": "美国 047",
       "protocol": "trojan",
       "server": "23.227.38.11",
       "port": 443,
@@ -1775,7 +1656,7 @@
       "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
     },
     {
-      "name": "乌克兰 013",
+      "name": "乌克兰 004",
       "protocol": "trojan",
       "server": "95.164.33.62",
       "port": 443,
@@ -1787,6 +1668,126 @@
       "protocol": "vmess",
       "server": "547.rtxconfigz.shop",
       "port": 8080,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "美国 050",
+      "protocol": "vmess",
+      "server": "t1.620720.xyz",
+      "port": 8443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "加拿大 002",
+      "protocol": "vmess",
+      "server": "51.79.102.253",
+      "port": 80,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "其他 015",
+      "protocol": "vmess",
+      "server": "v2ray.codefyinc.com",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "美国 051",
+      "protocol": "vmess",
+      "server": "support.zoom.us",
+      "port": 8080,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "美国 052",
+      "protocol": "vmess",
+      "server": "209.126.84.189",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "美国 053",
+      "protocol": "vmess",
+      "server": "sy4.620720.xyz",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "美国 054",
+      "protocol": "vmess",
+      "server": "hgtrojan.zabc.net",
+      "port": 2083,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "美国 056",
+      "protocol": "vmess",
+      "server": "cg1c04.waimaojd.com",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "美国 057",
+      "protocol": "vmess",
+      "server": "cg1c14.waimaojd.com",
+      "port": 443,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "其他 016",
+      "protocol": "trojan",
+      "server": "fkvip102.qlgq.fun",
+      "port": 11789,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "其他 017",
+      "protocol": "trojan",
+      "server": "fkvip102.qlgq.fun",
+      "port": 21789,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "其他 018",
+      "protocol": "trojan",
+      "server": "fkvip102.qlgq.fun",
+      "port": 31789,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "其他 019",
+      "protocol": "trojan",
+      "server": "ukvip101.qlgq.fun",
+      "port": 14568,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "其他 020",
+      "protocol": "trojan",
+      "server": "ukvip101.qlgq.fun",
+      "port": 14586,
+      "reason": "insecure_tls",
+      "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
+    },
+    {
+      "name": "其他 021",
+      "protocol": "trojan",
+      "server": "ukvip101.qlgq.fun",
+      "port": 18885,
       "reason": "insecure_tls",
       "source": "github:https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml"
     }
