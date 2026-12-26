@@ -1,0 +1,143 @@
+# 2026-12-26 本地实测可用节点（samples=2, 目标 google generate_204）
+mixed-port: 7890
+mode: rule
+log-level: info
+proxies:
+- tls: true
+  udp: true
+  network: xhttp
+  xhttp-opts:
+    path: /assets/nlrelay01/
+    mode: auto
+  uuid: 4777d90d-265b-4927-a0d1-63f36ed1421c
+  client-fingerprint: chrome
+  name: 🇳🇱 荷兰 40 🟡 (201.34.142.108:443) | vless 201.34.142.108:443
+  type: vless
+  server: 201.34.142.108
+  port: 443
+  servername: 201.34.142.108
+- name: 🇭🇰 香港 01 🟢 🏠 (103.238.227.211:21003) | vless 103.238.227.211:21003
+  type: vless
+  server: 103.238.227.211
+  port: 21003
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: eb9539689690d35c
+  client-fingerprint: chrome
+- name: 🇭🇰 香港 02 🟢 🏠 (103.238.227.211:21002) | vless 103.238.227.211:21002
+  type: vless
+  server: 103.238.227.211
+  port: 21002
+  uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
+  network: tcp
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
+    short-id: f0e6a8bb98db3efd
+  client-fingerprint: chrome
+- network: grpc
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  client-fingerprint: chrome
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: 204adda7e3da
+  servername: 717252g.nl8.h1clayd.click
+  reality-opts:
+    public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
+    short-id: d3bd772514c87d28
+  tls: true
+  udp: true
+  name: 🇫🇷 法国 12 🟡 (717252g.nl8.h1clayd.click:443) | vless 717252g.nl8.h1clayd.click:443
+  type: vless
+  server: 717252g.nl8.h1clayd.click
+  port: 443
+- reality-opts:
+    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+    short-id: 54a479e84023e8c0
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  client-fingerprint: firefox
+  tls: true
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: 7b9452553f64
+  network: grpc
+  udp: true
+  servername: c2a3fcg.de27.hopnode.icu
+  name: 🇩🇪 德国 40 🟡 🏠 | vless c2a3fcg.de27.hopnode.icu:443
+  type: vless
+  server: c2a3fcg.de27.hopnode.icu
+  port: 443
+- network: xhttp
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  client-fingerprint: chrome
+  servername: fc82dfx.nl8.h1clayd.click
+  xhttp-opts:
+    path: /0616f2d729aa
+    host: fc82dfx.nl8.h1clayd.click
+    mode: auto
+  reality-opts:
+    public-key: dtO7khFLUkpFDQOtNzo4Th4hJKLoPSY2VtD_9k4Hgiw
+    short-id: 7b2b1a14a6e0630d
+  tls: true
+  udp: true
+  name: 🇫🇷 法国 11 🟡 | vless fc82dfx.nl8.h1clayd.click:443
+  type: vless
+  server: fc82dfx.nl8.h1clayd.click
+  port: 443
+- type: ss
+  server: 38.91.100.46
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 38.91.100.46 | ss 38.91.100.46:19999
+- type: ss
+  server: 38.91.100.192
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 38.91.100.192 | ss 38.91.100.192:19999
+- type: ss
+  server: 38.91.100.240
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  name: 38.91.100.240 | ss 38.91.100.240:19999
+- name: 🌍 其他 54 🟢 38.91.100.240:52014
+  type: vless
+  server: 38.91.100.240
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  flow: xtls-rprx-vision
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+proxy-groups:
+- name: 🚀 自动
+  type: url-test
+  proxies: &id001
+  - 🇳🇱 荷兰 40 🟡 (201.34.142.108:443) | vless 201.34.142.108:443
+  - 🇭🇰 香港 01 🟢 🏠 (103.238.227.211:21003) | vless 103.238.227.211:21003
+  - 🇭🇰 香港 02 🟢 🏠 (103.238.227.211:21002) | vless 103.238.227.211:21002
+  - 🇫🇷 法国 12 🟡 (717252g.nl8.h1clayd.click:443) | vless 717252g.nl8.h1clayd.click:443
+  - 🇩🇪 德国 40 🟡 🏠 | vless c2a3fcg.de27.hopnode.icu:443
+  - 🇫🇷 法国 11 🟡 | vless fc82dfx.nl8.h1clayd.click:443
+  - 38.91.100.46 | ss 38.91.100.46:19999
+  - 38.91.100.192 | ss 38.91.100.192:19999
+  - 38.91.100.240 | ss 38.91.100.240:19999
+  - 🌍 其他 54 🟢 38.91.100.240:52014
+  url: https://www.google.com/generate_204
+  interval: 300
+- name: ♻️ 手动
+  type: select
+  proxies: *id001
+rules:
+- MATCH,🚀 自动
